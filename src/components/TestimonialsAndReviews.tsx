@@ -21,7 +21,6 @@ export const TestimonialsAndReviews: React.FC<TestimonialsAndReviewsProps> = ({ 
   const [text, setText] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  // Load any local reviews from localStorage and ensure actual dates are rendered gracefully
   useEffect(() => {
     try {
       const saved = localStorage.getItem('printxpress_user_reviews');
@@ -40,7 +39,6 @@ export const TestimonialsAndReviews: React.FC<TestimonialsAndReviewsProps> = ({ 
     }
   }, []);
 
-  // Helper to format actual calendar date for dynamic reviews
   const formatActualDate = (timestamp?: number, fallbackDate?: string) => {
     if (!timestamp) return fallbackDate || 'Oct 5, 2026';
     const date = new Date(timestamp);
@@ -91,28 +89,28 @@ export const TestimonialsAndReviews: React.FC<TestimonialsAndReviewsProps> = ({ 
   };
 
   return (
-    <section id="reviews" className="py-16 sm:py-24 bg-slate-900/50 border-b border-slate-900">
+    <section id="reviews" className="py-16 sm:py-24 bg-[#ECEEF6]/60 border-b border-[#0B0F19]/8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div className="space-y-3 max-w-2xl">
-            <div className="text-xs font-bold uppercase tracking-wider text-blue-400">
-              {lang === 'en' ? 'Verified Client Feedback' : 'ग्राहकों के अनुभव'}
+          <div className="space-y-2.5 max-w-2xl">
+            <div className="text-xs font-mono font-bold uppercase tracking-widest text-[#7C3AED]">
+              {lang === 'en' ? '08 · Verified Client Feedback' : '08 · ग्राहकों के अनुभव'}
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B0F19] tracking-tight text-balance">
               {lang === 'en' ? 'Trusted by 5,000+ Businesses' : '5,000+ व्यापारियों का अटूट विश्वास'}
             </h2>
-            <p className="text-sm sm:text-base text-slate-400">
+            <p className="text-sm sm:text-base text-[#474D66]">
               {lang === 'en'
                 ? 'Read genuine reviews from local shopkeepers, doctors, schools, and event organizers across Patna & Bihar.'
-                : 'पटना, पटना और गया के दुकानदारों, डॉक्टरों और संस्थानों की सच्ची राय।'}
+                : 'पटना और बिहार के दुकानदारों, डॉक्टरों और संस्थानों की सच्ची राय।'}
             </p>
           </div>
 
           <button
+            type="button"
             onClick={() => setIsWriteReviewOpen(true)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 transition-colors self-start md:self-auto cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-[#0B0F19] hover:bg-[#6D28D9] transition-colors self-start md:self-auto cursor-pointer"
           >
             <MessageSquarePlus className="w-4 h-4" />
             <span>{lang === 'en' ? 'Write a Review' : 'अपनी समीक्षा दें'}</span>
@@ -124,58 +122,57 @@ export const TestimonialsAndReviews: React.FC<TestimonialsAndReviewsProps> = ({ 
           {reviews.map((rev) => (
             <div
               key={rev.id}
-              className="bg-slate-950 border border-slate-800/80 rounded-2xl p-6 flex flex-col justify-between space-y-4 hover:border-slate-700 transition-colors shadow-sm"
+              className="bg-white border border-[#0B0F19]/8 rounded-2xl p-6 flex flex-col justify-between space-y-4 hover:border-[#7C3AED]/40 transition-colors shadow-[0_6px_24px_rgba(11,15,25,0.03)]"
             >
               <div className="space-y-3">
-                {/* Rating stars */}
-                <div className="flex items-center gap-1 text-amber-400">
+                <div className="flex items-center gap-1 text-amber-500">
                   {Array.from({ length: rev.rating }).map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-amber-400" />
+                    <Star key={i} className="w-4 h-4 fill-amber-500" />
                   ))}
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed italic">
+                <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed italic">
                   "{lang === 'en' ? rev.text : rev.textHi}"
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-slate-900 flex items-center justify-between">
+              <div className="pt-3 border-t border-neutral-100 flex items-center justify-between gap-2">
                 <div>
-                  <div className="text-xs font-bold text-white flex items-center gap-1.5">
+                  <div className="text-xs font-bold text-neutral-950 flex items-center gap-1.5">
                     <span>{rev.name}</span>
-                    <UserCheck className="w-3 h-3 text-emerald-400 shrink-0" />
+                    <UserCheck className="w-3 h-3 text-emerald-600 shrink-0" />
                   </div>
-                  <div className="text-[11px] text-slate-400">
+                  <div className="text-[11px] text-neutral-500">
                     {lang === 'en' ? rev.role : rev.roleHi} · {rev.location}
                   </div>
                 </div>
-                <div className="text-[10px] text-slate-400 font-medium bg-slate-900 px-2 py-0.5 rounded">
+                <div className="font-mono text-[10px] text-neutral-600 font-medium bg-[#FAFAF9] border border-neutral-200 px-2 py-0.5 rounded shrink-0 tabular-nums">
                   {formatActualDate(rev.timestamp, rev.date)}
                 </div>
               </div>
             </div>
           ))}
         </div>
-
       </div>
 
       {/* Write a Review Modal */}
       {isWriteReviewOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-in fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/60 backdrop-blur-sm animate-in fade-in"
           onClick={() => setIsWriteReviewOpen(false)}
         >
           <div
-            className="relative w-full max-w-lg bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl space-y-5"
+            className="relative w-full max-w-lg bg-white border border-neutral-200 rounded-2xl p-6 shadow-2xl space-y-5 text-neutral-900"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-              <h3 className="text-base font-bold text-white">
+            <div className="flex items-center justify-between pb-3 border-b border-neutral-200">
+              <h3 className="text-base font-bold text-neutral-950">
                 {lang === 'en' ? 'Share Your Experience' : 'अपनी समीक्षा साझा करें'}
               </h3>
               <button
+                type="button"
                 onClick={() => setIsWriteReviewOpen(false)}
-                className="p-1.5 text-slate-400 hover:text-white"
+                className="p-1.5 text-neutral-500 hover:text-neutral-950 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -183,80 +180,80 @@ export const TestimonialsAndReviews: React.FC<TestimonialsAndReviewsProps> = ({ 
 
             {isSubmitted ? (
               <div className="py-8 text-center space-y-3">
-                <div className="w-12 h-12 bg-emerald-500/20 rounded-full flex items-center justify-center mx-auto text-emerald-400">
+                <div className="w-12 h-12 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-center mx-auto text-emerald-600">
                   <Check className="w-6 h-6" />
                 </div>
-                <h4 className="text-base font-bold text-white">
+                <h4 className="text-base font-bold text-neutral-950">
                   {lang === 'en' ? 'Thank You for Your Review!' : 'समीक्षा के लिए धन्यवाद!'}
                 </h4>
-                <p className="text-xs text-slate-400">Your feedback has been successfully published.</p>
+                <p className="text-xs text-neutral-600">Your feedback has been successfully published.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmitReview} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="block text-xs font-semibold text-slate-300">Your Name *</label>
+                    <label className="block text-xs font-semibold text-neutral-700">Your Name *</label>
                     <input
                       type="text"
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Amit Sharma"
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white text-xs focus:outline-none focus:border-blue-500"
+                      className="w-full bg-[#FAFAF9] border border-neutral-200 rounded-xl px-3 py-2.5 text-neutral-900 text-xs focus:outline-none focus:border-rose-600"
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="block text-xs font-semibold text-slate-300">Business / Role</label>
+                    <label className="block text-xs font-semibold text-neutral-700">Business / Role</label>
                     <input
                       type="text"
                       value={role}
                       onChange={(e) => setRole(e.target.value)}
                       placeholder="e.g. Shopkeeper"
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white text-xs focus:outline-none focus:border-blue-500"
+                      className="w-full bg-[#FAFAF9] border border-neutral-200 rounded-xl px-3 py-2.5 text-neutral-900 text-xs focus:outline-none focus:border-rose-600"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="block text-xs font-semibold text-slate-300">Location (Patna Area)</label>
+                    <label className="block text-xs font-semibold text-neutral-700">Location (Patna Area)</label>
                     <input
                       type="text"
                       value={location}
                       onChange={(e) => setLocation(e.target.value)}
                       placeholder="e.g. Kankerbagh, Patna"
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white text-xs focus:outline-none focus:border-blue-500"
+                      className="w-full bg-[#FAFAF9] border border-neutral-200 rounded-xl px-3 py-2.5 text-neutral-900 text-xs focus:outline-none focus:border-rose-600"
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="block text-xs font-semibold text-slate-300">Rating</label>
+                    <label className="block text-xs font-semibold text-neutral-700">Rating</label>
                     <select
                       value={rating}
                       onChange={(e) => setRating(Number(e.target.value))}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white text-xs focus:outline-none focus:border-blue-500"
+                      className="w-full bg-[#FAFAF9] border border-neutral-200 rounded-xl px-3 py-2.5 text-neutral-900 text-xs focus:outline-none focus:border-rose-600"
                     >
-                      <option value={5}>⭐⭐⭐⭐⭐ (5/5 Stars)</option>
-                      <option value={4}>⭐⭐⭐⭐ (4/5 Stars)</option>
-                      <option value={3}>⭐⭐⭐ (3/5 Stars)</option>
+                      <option value={5}>5/5 Stars (Excellent)</option>
+                      <option value={4}>4/5 Stars (Very Good)</option>
+                      <option value={3}>3/5 Stars (Good)</option>
                     </select>
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-semibold text-slate-300">Your Review *</label>
+                  <label className="block text-xs font-semibold text-neutral-700">Your Review *</label>
                   <textarea
                     rows={3}
                     required
                     value={text}
                     onChange={(e) => setText(e.target.value)}
-                    placeholder="Write about print quality, speed, or staff behavior..."
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white text-xs focus:outline-none focus:border-blue-500 resize-none"
+                    placeholder="Write about print quality, speed, or staff service..."
+                    className="w-full bg-[#FAFAF9] border border-neutral-200 rounded-xl px-3 py-2.5 text-neutral-900 text-xs focus:outline-none focus:border-rose-600 resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase tracking-wider shadow-md transition-colors"
+                  className="w-full py-3 rounded-xl bg-neutral-900 hover:bg-rose-600 text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
                 >
                   Publish Review
                 </button>

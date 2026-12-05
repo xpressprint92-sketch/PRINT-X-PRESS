@@ -1,164 +1,227 @@
 import React from 'react';
-import { Phone, MessageCircle, Calculator, ChevronRight, Zap, Award, Truck, Clock } from 'lucide-react';
+import {
+  MessageCircle,
+  ChevronRight,
+  Search,
+  User,
+  Eye,
+  Layers,
+  Globe,
+  CreditCard,
+  Box,
+  MapPin,
+} from 'lucide-react';
 import { BUSINESS_INFO } from '../data/printingData';
+import { HeroSculptureScene } from './HeroSculptureScene';
 
 interface HeroProps {
   lang: 'en' | 'hi';
-  onOpenCalculator: () => void;
+  onToggleLang: () => void;
+  onRequestQuote: () => void;
   onExploreServices: () => void;
+  onOpenSearch: () => void;
+  onOpenDashboard: () => void;
+  onOpenMockup: () => void;
+  onOpenMaterialComp: () => void;
+  onOpenVisitingCard: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ lang, onOpenCalculator, onExploreServices }) => {
+export const Hero: React.FC<HeroProps> = ({
+  lang,
+  onToggleLang,
+  onRequestQuote,
+  onExploreServices,
+  onOpenSearch,
+  onOpenDashboard,
+  onOpenMockup,
+  onOpenMaterialComp,
+  onOpenVisitingCard,
+}) => {
   return (
-    <section className="relative overflow-hidden pt-8 pb-16 lg:pt-14 lg:pb-24 border-b border-slate-900 bg-slate-950">
-      {/* Background glow meshes */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute top-1/3 right-10 w-[300px] h-[250px] bg-indigo-500/10 blur-[100px] rounded-full pointer-events-none" />
+    <>
+      {/* Full-Bleed Architectural 3D Hero Stage (Fits Mobile Portrait & Desktop Windows Smoothly) */}
+      <section className="relative min-h-[560px] sm:min-h-[640px] lg:min-h-[min(86svh,800px)] flex items-start sm:items-center overflow-hidden bg-[#ECEEF6]">
+        {/* Interactive Procedural PBR Three.js Architectural Terrazzo & Embossed PX Medallion */}
+        <HeroSculptureScene />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          
-          {/* Left Column: Hero Content */}
-          <div className="lg:col-span-7 space-y-6">
-            
-            {/* Trust and location markers */}
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 font-medium">
-              <span className="text-blue-400 font-semibold uppercase tracking-wider">
-                {lang === 'en' ? 'Patna, Bihar' : 'पटना, बिहार'}
-              </span>
-              <span aria-hidden="true" className="text-slate-600">·</span>
-              <span className="flex items-center gap-1 text-emerald-400">
-                <Truck className="w-3.5 h-3.5" />
-                <span>{lang === 'en' ? 'All Bihar Delivery' : 'पूरे बिहार में डिलीवरी'}</span>
-              </span>
-              <span aria-hidden="true" className="text-slate-600">·</span>
-              <span className="flex items-center gap-1 text-amber-400">
-                <Clock className="w-3.5 h-3.5" />
-                <span>{lang === 'en' ? 'Same-Day Urgent Dispatch' : 'तत्काल सेम-डे प्रिंटिंग'}</span>
-              </span>
+        {/* Subtle photographic micro-grain for seamless studio realism */}
+        <div
+          className="absolute inset-0 pointer-events-none opacity-[0.03] mix-blend-multiply"
+          style={{
+            backgroundImage:
+              'radial-gradient(rgba(11,15,25,0.55) 0.5px, transparent 0.5px)',
+            backgroundSize: '3px 3px',
+          }}
+          aria-hidden="true"
+        />
+
+        {/* Soft calibrated readability scrim: subtle on desktop left, gentle top fade on mobile */}
+        <div
+          className="absolute inset-0 pointer-events-none bg-gradient-to-b from-[#ECEEF6]/92 via-[#ECEEF6]/48 to-transparent sm:bg-gradient-to-r sm:from-[#ECEEF6]/90 sm:via-[#ECEEF6]/40 sm:to-transparent sm:w-[58%]"
+          aria-hidden="true"
+        />
+
+        {/* Foreground Content */}
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 pt-24 pb-36 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24">
+          <div className="max-w-lg xl:max-w-xl space-y-5 sm:space-y-6">
+            <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold text-[#3B4058]">
+              <MapPin className="w-3.5 h-3.5 text-[#7C3AED] shrink-0" />
+              <span>Kazipur Gali, Bhikhana Pahari · Patna Press</span>
             </div>
 
-            {/* Main Headline */}
-            <div>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1] text-balance">
-                PRINT X PRESS
-                <span className="block text-2xl sm:text-3xl lg:text-4xl font-extrabold text-blue-400 mt-2">
-                  {lang === 'en' ? 'Best Printing Press in Patna' : 'पटना का सबसे बड़ा प्रिंटिंग प्रेस'}
-                </span>
-              </h1>
-            </div>
+            <h1 className="text-[clamp(2.2rem,7.2vw,4.3rem)] font-extrabold text-[#0B0F19] tracking-[-0.035em] leading-[1.05]">
+              {lang === 'en' ? (
+                <>
+                  Precision Print
+                  <br />
+                  &amp; 3D Signage
+                  <br />
+                  Press Studio
+                  <br />
+                  in Patna.
+                </>
+              ) : (
+                <>
+                  पटना का
+                  <br />
+                  प्रीमियम प्रिंट
+                  <br />
+                  एवं 3D साइनेज
+                  <br />
+                  स्टूडियो।
+                </>
+              )}
+            </h1>
 
-            {/* Subtitle Value Proposition */}
-            <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-[17px] text-[#474D66] max-w-md leading-relaxed font-normal">
               {lang === 'en'
-                ? 'Large format flex banners, 3D acrylic LED glow sign boards, eco-solvent vinyl, visiting cards, custom t-shirts, and promotional merchandise at guaranteed factory-direct rates.'
-                : 'दुकान एवं शोरूम के 3D LED ग्लो साइन बोर्ड, बड़े फ्लेक्स बैनर, विनाइल सनबोर्ड, विजिटिंग कार्ड्स और कस्टम टी-शर्ट्स सबसे कम फैक्टरी रेट पर तैयार करवाएं।'}
+                ? 'Factory-direct flex banners, 3D acrylic LED glow signs, eco-solvent vinyl & custom merch crafted on schedule in Bhikhana Pahari.'
+                : 'फैक्टरी रेट पर फ्लेक्स बैनर, 3D LED ग्लो साइन बोर्ड, विनाइल और कस्टम मर्चेंडाइज समय पर तैयार करवाएं।'}
             </p>
 
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            {/* Clean Responsive Hero Actions */}
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
               <button
-                onClick={onOpenCalculator}
-                className="flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-xl transition-all shadow-lg shadow-blue-600/25 cursor-pointer whitespace-nowrap"
+                type="button"
+                onClick={onRequestQuote}
+                className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-white bg-[#0B0F19] hover:bg-[#6D28D9] rounded-xl shadow-[0_12px_28px_rgba(11,15,25,0.22),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all cursor-pointer whitespace-nowrap shrink-0"
               >
-                <Calculator className="w-4 h-4" />
-                <span>{lang === 'en' ? 'Instant Rate Calculator' : 'रेट कैलकुलेटर खोलें'}</span>
-                <ChevronRight className="w-4 h-4 ml-1" />
+                <span>{lang === 'en' ? 'Request Quote' : 'प्रिंट कोटेशन लें'}</span>
+                <ChevronRight className="w-4 h-4" />
               </button>
 
               <a
                 href={`https://wa.me/917481068602?text=${encodeURIComponent(
                   lang === 'en'
                     ? 'Hi PRINT X PRESS! I would like to get a quote for printing in Patna.'
-                    : 'नमस्ते उत्तम फ्लेक्स प्रिंटिंग! मुझे प्रिंटिंग के लिए कोटेशन चाहिए।'
+                    : 'नमस्ते PRINT X PRESS! मुझे प्रिंटिंग के लिए कोटेशन चाहिए।'
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-3 text-sm font-semibold text-emerald-300 bg-emerald-950/60 hover:bg-emerald-900/60 border border-emerald-800/80 rounded-xl transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-4 sm:px-5 py-3 sm:py-3.5 text-xs sm:text-sm font-semibold text-[#0B0F19] bg-white/95 hover:bg-white rounded-xl shadow-[0_8px_24px_rgba(11,15,25,0.08),inset_0_1px_0_rgba(255,255,255,0.95)] border border-black/5 transition-all whitespace-nowrap shrink-0"
               >
-                <MessageCircle className="w-4 h-4 text-emerald-400" />
-                <span>{lang === 'en' ? 'Order on WhatsApp' : 'व्हाट्सएप पर ऑर्डर करें'}</span>
+                <MessageCircle className="w-4 h-4 text-emerald-600" />
+                <span>{lang === 'en' ? 'WhatsApp Order' : 'व्हाट्सएप ऑर्डर'}</span>
               </a>
 
               <a
-                href={`tel:${BUSINESS_INFO.phonePrimary}`}
-                className="flex items-center gap-2 px-4 py-3 text-sm font-semibold text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-xl transition-colors whitespace-nowrap"
+                href="#studio-3d"
+                className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2.5 text-xs font-semibold text-[#3B4058] hover:text-[#6D28D9] transition-colors whitespace-nowrap shrink-0"
               >
-                <Phone className="w-4 h-4 text-blue-400" />
-                <span>{BUSINESS_INFO.phoneDisplay}</span>
+                <Box className="w-3.5 h-3.5" />
+                <span>{lang === 'en' ? '3D Studio →' : '3D स्टूडियो →'}</span>
               </a>
             </div>
-
-            {/* Highlights row */}
-            <div className="pt-4 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {BUSINESS_INFO.stats.map((stat, idx) => (
-                <div key={idx} className="space-y-0.5">
-                  <div className="text-xl sm:text-2xl font-black text-white tabular-nums tracking-tight">
-                    {stat.value}
-                  </div>
-                  <div className="text-xs text-slate-400 font-medium">
-                    {lang === 'en' ? stat.label : stat.labelHi}
-                  </div>
-                </div>
-              ))}
-            </div>
-
           </div>
-
-          {/* Right Column: Marquee Hero Visual */}
-          <div className="lg:col-span-5">
-            <div className="relative rounded-2xl overflow-hidden border border-slate-800 shadow-2xl bg-slate-900 group">
-              <div className="aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/3] w-full relative">
-                <img
-                  src="/src/assets/images/hero_flex_printing_press_1791205783493.jpg"
-                  alt="PRINT X PRESS Press industrial machines in Patna"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  onError={(e) => {
-                    // Zero broken image fallback
-                    (e.target as HTMLElement).style.display = 'none';
-                  }}
-                />
-                
-                {/* Fallback container if image fails */}
-                <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 flex flex-col items-center justify-center p-6 text-center -z-10">
-                  <div className="w-14 h-14 rounded-2xl bg-blue-600/20 text-blue-400 flex items-center justify-center mb-3">
-                    <Zap className="w-7 h-7" />
-                  </div>
-                  <h3 className="text-lg font-bold text-white">PRINT X PRESS Press</h3>
-                  <p className="text-xs text-slate-400 mt-1">High-speed roll-to-roll solvent & eco-solvent printing</p>
-                </div>
-
-                {/* Subtle scrim overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
-                
-                {/* Bottom badge */}
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-slate-200 bg-slate-950/80 backdrop-blur-md p-3 rounded-xl border border-slate-800/80">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="font-semibold text-white">Press Live In Patna</span>
-                  </div>
-                  <span className="text-slate-400 text-[11px]">Factory-Direct Rates</span>
-                </div>
-              </div>
-
-              {/* Quick perks bar below image */}
-              <div className="p-4 bg-slate-900/90 border-t border-slate-800 grid grid-cols-2 gap-3 text-xs">
-                <div className="flex items-center gap-2 text-slate-300">
-                  <Zap className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>280 to 440 GSM Flex</span>
-                </div>
-                <div className="flex items-center gap-2 text-slate-300">
-                  <Award className="w-4 h-4 text-blue-400 shrink-0" />
-                  <span>UV & Rain Resistant</span>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Studio Metrics & Quick Workspace Bar */}
+      <section className="bg-white/95 backdrop-blur-sm border-y border-[#0B0F19]/8 py-6 sm:py-9">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-6 sm:space-y-7">
+          {/* 4-Column Tabular KPI Strip */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8 items-center">
+            {BUSINESS_INFO.stats.map((stat, idx) => (
+              <div key={idx} className="space-y-0.5 sm:space-y-1 min-w-0">
+                <div className="text-xl sm:text-3xl font-mono font-extrabold text-[#0B0F19] tabular-nums tracking-tight">
+                  {stat.value}
+                </div>
+                <div className="text-[11px] sm:text-xs text-[#474D66] font-medium truncate">
+                  {lang === 'en' ? stat.label : stat.labelHi}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Interactive Utility Toolbar (Wraps & Fits Cleanly on Mobile + Desktop) */}
+          <div className="bg-[#F3F4FA] border border-[#0B0F19]/8 rounded-2xl p-2 sm:p-2.5 flex flex-wrap items-center justify-between gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
+            <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
+              <button
+                type="button"
+                onClick={onOpenSearch}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-[#ECEEF6] border border-[#0B0F19]/6 text-[11px] sm:text-xs font-semibold text-[#0B0F19] transition-colors cursor-pointer whitespace-nowrap shrink-0 shadow-[0_1px_3px_rgba(11,15,25,0.03)]"
+              >
+                <Search className="w-3.5 h-3.5 text-[#7C3AED]" />
+                <span>{lang === 'en' ? 'Smart Visual Search' : 'स्मार्ट सर्च'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenMockup}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-[#ECEEF6] border border-[#0B0F19]/6 text-[11px] sm:text-xs font-medium text-[#33384D] hover:text-[#0B0F19] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <Eye className="w-3.5 h-3.5 text-[#4F46E5]" />
+                <span>{lang === 'en' ? 'Live Mockup' : 'लाइव मॉकअप'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenMaterialComp}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-[#ECEEF6] border border-[#0B0F19]/6 text-[11px] sm:text-xs font-medium text-[#33384D] hover:text-[#0B0F19] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <Layers className="w-3.5 h-3.5 text-[#7C3AED]" />
+                <span>{lang === 'en' ? 'Material Compare' : 'मटेरियल तुलना'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenVisitingCard}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-[#ECEEF6] border border-[#0B0F19]/6 text-[11px] sm:text-xs font-medium text-[#33384D] hover:text-[#0B0F19] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <CreditCard className="w-3.5 h-3.5 text-emerald-700" />
+                <span>{lang === 'en' ? 'Digital Card' : 'डिजिटल कार्ड'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenDashboard}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-[#ECEEF6] border border-[#0B0F19]/6 text-[11px] sm:text-xs font-medium text-[#33384D] hover:text-[#0B0F19] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <User className="w-3.5 h-3.5 text-[#0B0F19]" />
+                <span>{lang === 'en' ? 'Customer Portal' : 'कस्टमर पोर्टल'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onExploreServices}
+                className="hidden md:inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold text-[#474D66] hover:text-[#6D28D9] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <span>{lang === 'en' ? 'Browse Services →' : 'सभी सेवाएं →'}</span>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={onToggleLang}
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-[#ECEEF6] border border-[#0B0F19]/6 text-[11px] sm:text-xs font-bold text-[#4F46E5] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              title="Switch Language"
+            >
+              <Globe className="w-3.5 h-3.5" />
+              <span>{lang === 'en' ? 'हिंदी में देखें' : 'View in English'}</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </>
   );
 };

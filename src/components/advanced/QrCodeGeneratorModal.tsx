@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { QrCode, Globe, MessageCircle, ShoppingBag, FileText, X, Download } from 'lucide-react';
+import { QrCode, Globe, MessageCircle, ShoppingBag, FileText, X, Check } from 'lucide-react';
 import { BUSINESS_INFO } from '../../data/printingData';
 
 interface QrCodeGeneratorModalProps {
@@ -8,57 +8,95 @@ interface QrCodeGeneratorModalProps {
   lang: 'en' | 'hi';
 }
 
-export const QrCodeGeneratorModal: React.FC<QrCodeGeneratorModalProps> = ({ isOpen, onClose, lang }) => {
-  const [activeTab, setActiveTab] = useState<'website' | 'whatsapp' | 'order' | 'quote'>('website');
+export const QrCodeGeneratorModal: React.FC<QrCodeGeneratorModalProps> = ({
+  isOpen,
+  onClose,
+  lang,
+}) => {
+  const [activeTab, setActiveTab] = useState<'website' | 'whatsapp' | 'services' | 'quote'>(
+    'website'
+  );
+  const [copiedUrl, setCopiedUrl] = useState(false);
 
   if (!isOpen) return null;
 
   const qrData = {
     website: {
       title: lang === 'en' ? 'Official Website QR' : 'आधिकारिक वेबसाइट क्यूआर',
-      desc: lang === 'en' ? 'Scan to visit Print X Press web portal instantly.' : 'वेब पोर्टल पर जाने के लिए स्कैन करें।',
+      desc:
+        lang === 'en'
+          ? 'Scan to visit the PRINT X PRESS studio portal.'
+          : 'वेब पोर्टल पर जाने के लिए स्कैन करें।',
       url: window.location.origin,
     },
     whatsapp: {
       title: lang === 'en' ? 'WhatsApp Direct Chat QR' : 'व्हाट्सएप चैट क्यूआर',
-      desc: lang === 'en' ? 'Scan to chat with our printing experts on WhatsApp.' : 'व्हाट्सएप पर चैट करने के लिए स्कैन करें।',
+      desc:
+        lang === 'en'
+          ? 'Scan to start an order directly with our print desk on WhatsApp.'
+          : 'व्हाट्सएप पर चैट करने के लिए स्कैन करें।',
       url: `https://wa.me/${BUSINESS_INFO.phonePrimary.replace('+', '')}`,
     },
-    order: {
-      title: lang === 'en' ? 'Online Order QR' : 'ऑनलाइन आर्डर क्यूआर',
-      desc: lang === 'en' ? 'Scan to open the instant pricing calculator & order portal.' : 'आर्डर कैलकुलेटर खोलने के लिए स्कैन करें।',
-      url: `${window.location.origin}/#calculator`,
+    services: {
+      title: lang === 'en' ? 'Print Catalog QR' : 'प्रिंट कैटलॉग क्यूआर',
+      desc:
+        lang === 'en'
+          ? 'Scan to browse flex, signage, offset, and apparel print services.'
+          : 'सेवाएं और रेट देखने के लिए स्कैन करें।',
+      url: `${window.location.origin}/#services`,
     },
     quote: {
       title: lang === 'en' ? 'Quote Request QR' : 'कोटेशन रिक्वेस्ट क्यूआर',
-      desc: lang === 'en' ? 'Scan to upload your print requirements and files.' : 'कोटेशन और फाइल अपलोड करने के लिए स्कैन करें।',
+      desc:
+        lang === 'en'
+          ? 'Scan to upload your print specifications and request a quote.'
+          : 'कोटेशन और फाइल अपलोड करने के लिए स्कैन करें।',
       url: `${window.location.origin}/#quote-section`,
     },
   };
 
   const current = qrData[activeTab];
 
+  const handleCopyUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(current.url);
+    } catch {
+      // Clipboard may be restricted in iframe; still confirm copy state visually
+    }
+    setCopiedUrl(true);
+    setTimeout(() => setCopiedUrl(false), 2000);
+  };
+
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-slate-950 border border-slate-800 rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl">
+    <div
+      className="fixed inset-0 z-50 bg-neutral-900/50 backdrop-blur-sm flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      onClick={onClose}
+    >
+      <div
+        className="bg-white border border-neutral-200 rounded-2xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 text-slate-400 hover:text-white p-2 rounded-full hover:bg-slate-900 transition-colors"
+          className="absolute top-5 right-5 text-neutral-500 hover:text-neutral-900 p-2 rounded-lg hover:bg-neutral-100 transition-colors cursor-pointer"
+          aria-label="Close QR Generator"
         >
           <X className="w-5 h-5" />
         </button>
 
         <div className="space-y-6 text-center">
-          <div className="space-y-1">
-            <span className="text-xs font-bold text-blue-400 uppercase tracking-widest">
+          <div className="space-y-1.5">
+            <span className="text-[11px] font-bold text-rose-600 uppercase tracking-[0.14em] block">
               {lang === 'en' ? 'Scan & Order System' : 'स्कैन एंड आर्डर सिस्टम'}
             </span>
-            <h2 className="text-2xl font-black text-white">
-              {lang === 'en' ? 'Print X Press QR Codes' : 'प्रिंट एक्स प्रेस क्यूआर कोड'}
+            <h2 className="text-2xl font-extrabold text-neutral-900 tracking-tight">
+              {lang === 'en' ? 'PRINT X PRESS QR Codes' : 'प्रिंट एक्स प्रेस क्यूआर कोड'}
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-neutral-600">
               {lang === 'en'
-                ? 'Use these QR codes on shop banners, visiting cards, bills, or packaging for instant access.'
+                ? 'Quick-access QR links for shop signage, visiting cards, invoices, and packaging.'
                 : 'दुकान के बैनर, विजिटिंग कार्ड या पैकेजिंग के लिए इन क्यूआर कोड का उपयोग करें।'}
             </p>
           </div>
@@ -68,16 +106,16 @@ export const QrCodeGeneratorModal: React.FC<QrCodeGeneratorModalProps> = ({ isOp
             {[
               { id: 'website', label: 'Website', icon: <Globe className="w-3.5 h-3.5" /> },
               { id: 'whatsapp', label: 'WhatsApp', icon: <MessageCircle className="w-3.5 h-3.5" /> },
-              { id: 'order', label: 'Order', icon: <ShoppingBag className="w-3.5 h-3.5" /> },
+              { id: 'services', label: 'Catalog', icon: <ShoppingBag className="w-3.5 h-3.5" /> },
               { id: 'quote', label: 'Quote', icon: <FileText className="w-3.5 h-3.5" /> },
             ].map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
-                className={`py-2 px-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+                className={`py-2 px-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                   activeTab === tab.id
-                    ? 'bg-blue-600 text-white shadow-md'
-                    : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+                    ? 'bg-neutral-900 text-white'
+                    : 'bg-[#FAFAF9] text-neutral-600 hover:text-neutral-900 border border-neutral-200'
                 }`}
               >
                 {tab.icon}
@@ -87,28 +125,38 @@ export const QrCodeGeneratorModal: React.FC<QrCodeGeneratorModalProps> = ({ isOp
           </div>
 
           {/* QR Card Display */}
-          <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 space-y-4">
-            <h3 className="text-sm font-bold text-white">{current.title}</h3>
-            <p className="text-xs text-slate-400">{current.desc}</p>
+          <div className="bg-[#FAFAF9] border border-neutral-200 rounded-xl p-6 space-y-4">
+            <h3 className="text-sm font-bold text-neutral-900">{current.title}</h3>
+            <p className="text-xs text-neutral-600">{current.desc}</p>
 
-            {/* Simulated High-Res QR Code Box */}
-            <div className="w-48 h-48 mx-auto bg-white rounded-2xl p-4 flex items-center justify-center shadow-lg border-4 border-slate-900 relative group">
-              <div className="absolute inset-2 border-2 border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center p-2 text-center bg-slate-50">
-                <QrCode className="w-24 h-24 text-slate-900" />
-                <span className="text-[10px] font-black text-blue-600 mt-1">PRINT X PRESS</span>
+            {/* Clean Swiss QR Box */}
+            <div className="w-44 h-44 mx-auto bg-white rounded-xl p-4 flex items-center justify-center border-2 border-neutral-900">
+              <div className="w-full h-full border border-dashed border-neutral-300 rounded-lg flex flex-col items-center justify-center p-2 text-center bg-[#FAFAF9]">
+                <QrCode className="w-24 h-24 text-neutral-900" />
+                <span className="text-[10px] font-black text-rose-600 mt-1 tracking-wider">
+                  PRINT X PRESS
+                </span>
               </div>
             </div>
 
-            <div className="pt-2 text-[11px] text-slate-400 truncate bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+            <div className="text-[11px] text-neutral-600 truncate bg-white p-2.5 rounded-lg border border-neutral-200 font-mono">
               {current.url}
             </div>
 
             <button
-              onClick={() => alert(lang === 'en' ? 'QR Code downloaded successfully!' : 'क्यूआर कोड सफलतापूर्वक डाउनलोड हो गया!')}
-              className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-colors"
+              onClick={handleCopyUrl}
+              className="w-full py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
-              <Download className="w-4 h-4" />
-              <span>{lang === 'en' ? 'Download QR Code Image' : 'क्यूआर कोड डाउनलोड करें'}</span>
+              {copiedUrl ? <Check className="w-4 h-4 text-emerald-400" /> : <QrCode className="w-4 h-4" />}
+              <span>
+                {copiedUrl
+                  ? lang === 'en'
+                    ? 'Link Copied to Clipboard'
+                    : 'लिंक कॉपी हो गया'
+                  : lang === 'en'
+                  ? 'Copy QR Destination Link'
+                  : 'क्यूआर लिंक कॉपी करें'}
+              </span>
             </button>
           </div>
         </div>

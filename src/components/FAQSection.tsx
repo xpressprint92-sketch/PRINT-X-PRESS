@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { HelpCircle, ChevronDown, MessageCircle } from 'lucide-react';
+import { ChevronDown, MessageCircle } from 'lucide-react';
 import { FAQ_DATA } from '../data/printingData';
 
 interface FAQSectionProps {
@@ -14,21 +14,19 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ lang }) => {
   };
 
   return (
-    <section id="faq" className="py-16 sm:py-24 bg-slate-950 border-b border-slate-900">
+    <section id="faq" className="py-16 sm:py-24 bg-white border-b border-[#0B0F19]/8">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Header */}
-        <div className="text-center space-y-3 mb-12">
-          <div className="flex items-center justify-center gap-2 text-xs font-semibold text-blue-400 uppercase tracking-widest">
-            <HelpCircle className="w-4 h-4" />
-            <span>{lang === 'en' ? 'Got Questions?' : 'पूछे जाने वाले सवाल'}</span>
+        <div className="text-center space-y-2.5 mb-12">
+          <div className="text-xs font-mono font-bold text-[#7C3AED] uppercase tracking-widest">
+            {lang === 'en' ? '09 · Frequently Asked Questions' : '09 · पूछे जाने वाले सवाल'}
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B0F19] tracking-tight text-balance">
             {lang === 'en' ? 'Frequently Asked Questions' : 'अक्सर पूछे जाने वाले सवाल'}
           </h2>
-          <p className="text-sm sm:text-base text-slate-400">
+          <p className="text-sm sm:text-base text-[#474D66]">
             {lang === 'en'
-              ? 'Find answers regarding turnaround times, frame fabrication, delivery across Bihar, and file formats.'
+              ? 'Answers regarding turnaround times, frame fabrication, delivery across Bihar, and prepress formats.'
               : 'फ्लेक्स प्रिंटिंग, डिजाइनिंग, इंस्टॉलेशन और डिलीवरी से जुड़े सभी सवालों के जवाब।'}
           </p>
         </div>
@@ -40,23 +38,23 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ lang }) => {
             return (
               <div
                 key={idx}
-                className="rounded-2xl border border-slate-800/80 bg-slate-900/60 overflow-hidden transition-colors"
+                className="rounded-2xl border border-[#0B0F19]/8 bg-[#F3F4FA] overflow-hidden transition-colors"
               >
                 <button
                   type="button"
                   onClick={() => toggleAccordion(idx)}
-                  className="w-full text-left px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-sm sm:text-base font-bold text-white hover:text-blue-400 transition-colors cursor-pointer"
+                  className="w-full text-left px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-sm sm:text-base font-bold text-[#0B0F19] hover:text-[#6D28D9] transition-colors cursor-pointer"
                 >
                   <span>{lang === 'en' ? item.question : item.questionHi}</span>
                   <ChevronDown
-                    className={`w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-blue-400' : ''
+                    className={`w-4 h-4 shrink-0 text-[#474D66] transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 text-[#7C3AED]' : ''
                     }`}
                   />
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 sm:px-6 pb-5 pt-1 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/60">
+                  <div className="px-5 sm:px-6 pb-5 pt-3 text-xs sm:text-sm text-[#474D66] leading-relaxed border-t border-[#0B0F19]/8 bg-white">
                     {lang === 'en' ? item.answer : item.answerHi}
                   </div>
                 )}
@@ -66,12 +64,12 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ lang }) => {
         </div>
 
         {/* Still have questions prompt */}
-        <div className="mt-10 p-6 rounded-2xl bg-blue-950/30 border border-blue-900/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div className="mt-10 p-6 rounded-2xl bg-[#FAFAF9] border border-neutral-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div>
-            <h4 className="text-sm font-bold text-white">
+            <h4 className="text-sm font-bold text-neutral-950">
               {lang === 'en' ? 'Still have a specific question?' : 'क्या आपका कोई और सवाल है?'}
             </h4>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-neutral-600 mt-0.5">
               {lang === 'en'
                 ? 'Speak directly with our print technician in Patna.'
                 : 'हमारे पटना स्टोर के विशेषज्ञ से सीधे व्हाट्सएप पर बात करें।'}
@@ -81,13 +79,12 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ lang }) => {
             href="https://wa.me/917481068602"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-emerald-300 bg-emerald-950 hover:bg-emerald-900 border border-emerald-800 transition-colors whitespace-nowrap"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors whitespace-nowrap"
           >
             <MessageCircle className="w-4 h-4" />
             <span>Chat on WhatsApp</span>
           </a>
         </div>
-
       </div>
     </section>
   );
