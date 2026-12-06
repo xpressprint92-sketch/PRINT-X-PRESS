@@ -3,6 +3,56 @@ import heroFlexImage from '../assets/images/hero_flex_printing_press_17912057834
 import glowSignImage from '../assets/images/glow_sign_board_led_1791205796398.jpg';
 import businessCardsImage from '../assets/images/business_cards_banners_1791205834047.jpg';
 import customMerchImage from '../assets/images/custom_merchandise_print_1791205820487.jpg';
+
+export interface KnowledgeArticleItem {
+  id: string;
+  category: string;
+  categoryHi?: string;
+  title: string;
+  titleHi: string;
+  summary: string;
+  summaryHi: string;
+  content: string;
+  contentHi: string;
+  readTime: string;
+}
+
+export const KNOWLEDGE_ARTICLES: KnowledgeArticleItem[] = [
+  {
+    id: 'a1',
+    category: 'Material Guide',
+    title: 'Star Flex vs Normal Flex: Which one should you choose for your shop?',
+    titleHi: 'स्टार फ्लेक्स बनाम नॉर्मल फ्लेक्स: अपनी दुकान के लिए कौन सा चुनें?',
+    summary: 'Compare GSM thickness, outdoor durability, sunlight resistance, and cost to make the best choice for your storefront.',
+    summaryHi: 'अपनी दुकान के बोर्ड के लिए जीएसएम मोटाई, धूप-बारिश प्रतिरोध और कीमत की तुलना करें।',
+    content: 'When installing a permanent outdoor sign board for your shop or showroom in Patna, selecting the right flex material is crucial. Normal flex (280 GSM) is lightweight and economical, ideal for temporary events, rallies, and short-term sales announcements lasting a few months. On the other hand, Star Flex (340 GSM) features a dense polyester weave with a superior gloss coating that resists UV fading and tearing during heavy monsoon winds, lasting up to 2-3 years outdoors.',
+    contentHi: 'पटना में अपनी दुकान या शोरूम के लिए पक्का साइन बोर्ड लगाते समय सही फ्लेक्स सामग्री चुनना बहुत महत्वपूर्ण है। नॉर्मल फ्लेक्स (280 GSM) हल्का और किफायती होता है, जो कुछ महीनों तक चलने वाले अस्थायी आयोजनों और रैलियों के लिए आदर्श है। दूसरी ओर, स्टार फ्लेक्स (340 GSM) में सघन पॉलिएस्टर बुनाई और बेहतर ग्लोस कोटिंग होती है जो यूवी लुप्त होने का विरोध करती है और भारी मानसून हवाओं के दौरान फाड़ने से बचाती है, जो बाहर 2-3 साल तक चलती है।',
+    readTime: '4 min read',
+  },
+  {
+    id: 'a2',
+    category: 'LED Signage',
+    title: 'Why 3D Acrylic LED Glow Signs Boost Retail Walk-ins by 40%',
+    titleHi: '3D ऐक्रेलिक LED ग्लो साइन आपकी दुकान की बिक्री 40% तक क्यों बढ़ाते हैं?',
+    summary: 'Discover how illuminated embossed lettering creates elite prestige and attracts evening customers from afar.',
+    summaryHi: 'जानें कि कैसे रोशन उभरे हुए अक्षर विशिष्ट प्रतिष्ठा पैदा करते हैं और दूर से शाम के ग्राहकों को आकर्षित करते हैं।',
+    content: 'First impressions matter immensely in retail. Traditional flat flex banners often blend into the chaotic background of busy commercial streets after dark. 3D Acrylic illuminated glow sign boards stand out with raised laser-cut letters, edge-lit halos, and high-intensity Samsung LED modules. Studies show illuminated storefronts experience significantly higher evening footfall and convey an immediate sense of established trustworthiness and premium quality.',
+    contentHi: 'खुदरा व्यापार में पहला प्रभाव बहुत मायने रखता है। पारंपरिक फ्लैट फ्लेक्स बैनर अक्सर अंधेरे के बाद व्यस्त व्यावसायिक सड़कों की अराजक पृष्ठभूमि में मिल जाते हैं। 3D ऐक्रेलिक इल्यूमिनेटेड ग्लो साइन बोर्ड उठे हुए लेजर-कटी अक्षरों, एज-लिट हेलो और उच्च-तीव्रता वाले सैमसंग एलईडी मॉड्यूल के साथ बाहर खड़े होते हैं। अध्ययन से पता चलता है कि प्रबुद्ध स्टोरफ्रंट में शाम की पैदल आवाजाही काफी अधिक होती है और यह स्थापित विश्वसनीयता और प्रीमियम गुणवत्ता की तत्काल भावना को व्यक्त करता है।',
+    readTime: '5 min read',
+  },
+  {
+    id: 'a3',
+    category: 'Business Branding',
+    title: 'The Psychology of Colors in Business Printing & Hoardings',
+    titleHi: 'बिजनेस प्रिंटिंग और होर्डिंग्स में रंगों का मनोविज्ञान',
+    summary: 'How color contrast, typography, and visual hierarchy capture driver and pedestrian attention instantly.',
+    summaryHi: 'कैसे रंग कंट्रास्ट, टाइपोग्राफी और दृश्य पदानुक्रम ड्राइवर और पैदल यात्री का ध्यान तुरंत आकर्षित करते हैं।',
+    content: 'When designing a hoarding or roadside banner, you have less than 2 seconds to grab a passing motorist or pedestrian attention. High-contrast combinations like vibrant yellow on royal blue, or deep black on bright white, register fastest in human vision. Clean sans-serif typography sized proportionally to viewing distance ensures your core offer and phone number can be read instantly from across the street.',
+    contentHi: 'होर्डिंग या सड़क किनारे के बैनर को डिजाइन करते समय, आपके पास गुजरते मोटर चालक या पैदल यात्री का ध्यान आकर्षित करने के लिए 2 सेकंड से भी कम समय होता है। शाही नीले रंग पर जीवंत पीले रंग, या चमकीले सफेद रंग पर गहरे काले रंग जैसे उच्च-विपरीत संयोजन मानव दृष्टि में सबसे तेज दर्ज होते हैं। देखने की दूरी के समान आनुपातिक रूप से आकार की साफ sans-serif typography यह सुनिश्चित करती है कि आपका मुख्य प्रस्ताव और फोन नंबर सड़क के पार से तुरंत पढ़ा जा सके।',
+    readTime: '3 min read',
+  },
+];
+
 export const BUSINESS_INFO = {
   name: 'PRINT X PRESS',
   nameHi: 'प्रिन्ट एक्स प्रेस',

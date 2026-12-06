@@ -22,6 +22,7 @@ import { PatnaMapExplorer } from './components/PatnaMapExplorer';
 import { QuoteSection } from './components/QuoteSection';
 import { PrintTipsSection } from './components/PrintTipsSection';
 import { PrintingKnowledgeHub } from './components/PrintingKnowledgeHub';
+import { AppPreloader } from './components/AppPreloader';
 
 // Advanced Modals
 import { LiveTrackerModal } from './components/advanced/LiveTrackerModal';
@@ -100,8 +101,12 @@ function AppContent() {
     scrollToQuote();
   };
 
+  const [isLoading, setIsLoading] = useState(true);
+
   return (
     <div className="min-h-screen bg-[#F3F4FA] text-[#0B0F19] flex flex-col font-sans selection:bg-[#7C3AED] selection:text-white pb-20 md:pb-0 relative overflow-x-hidden">
+      {isLoading && <AppPreloader onComplete={() => setIsLoading(false)} />}
+
       {/* Pearl Porcelain & Subtle Prism Architectural Canvas */}
       <AbstractMotionBackground />
 

@@ -578,7 +578,7 @@ function createMintedCoinGeometry(radius = 0.35, thickness = 0.078): THREE.Lathe
     new THREE.Vector2(radius * 0.84, halfT * 0.85),
     new THREE.Vector2(0, halfT * 0.85),
   ];
-  const geom = new THREE.LatheGeometry(pts, 56);
+  const geom = new THREE.LatheGeometry(pts, 96);
   geom.rotateZ(Math.PI / 2);
   geom.computeVertexNormals();
   return geom;
@@ -613,7 +613,7 @@ export const HeroSculptureScene: React.FC = () => {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.04;
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2.5));
     renderer.setSize(width, height);
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -954,6 +954,8 @@ export const HeroSculptureScene: React.FC = () => {
       timerId = window.setTimeout(poll, 12);
     };
 
+    let currentGlideT = 0.62;
+
     const tick = (now: number) => {
       if (disposed) return;
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
@@ -961,8 +963,9 @@ export const HeroSculptureScene: React.FC = () => {
 
       if (!reducedMotion) {
         elapsed += dt;
-        const glideT = 0.62 + Math.sin(elapsed * 0.4) * 0.085;
-        placeCoin(glideT);
+        const goalGlideT = 0.62 + Math.sin(elapsed * 0.35) * 0.11;
+        currentGlideT = THREE.MathUtils.damp(currentGlideT, goalGlideT, 3.2, dt);
+        placeCoin(currentGlideT);
       }
 
       const goalX = baseCamPos.x + pointerX * 0.2;

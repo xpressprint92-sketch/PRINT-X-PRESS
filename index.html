@@ -62,7 +62,24 @@
     </script>
   </head>
   <body class="bg-[#F3F4FA] text-[#0B0F19] font-sans antialiased selection:bg-[#7C3AED] selection:text-white">
-    <div id="root"></div>
+    <div id="root">
+      <div id="native-preloader" style="position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0B0F19;color:#ffffff;font-family:'DM Sans',sans-serif;transition:opacity 0.5s ease;">
+        <div style="width:96px;height:96px;border-radius:24px;background:linear-gradient(135deg,#1A2035,#0B0F19);box-shadow:0 25px 60px rgba(0,0,0,0.7),0 0 40px rgba(124,58,237,0.4);border:1px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;margin-bottom:24px;position:relative;overflow:hidden;">
+          <div style="position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(56,189,248,0.4),transparent 60%),radial-gradient(circle at 70% 70%,rgba(244,63,94,0.4),transparent 60%);"></div>
+          <svg viewBox="0 0 36 36" fill="none" style="width:48px;height:48px;position:relative;z-index:10;">
+            <path d="M5 9V5H9" stroke="rgba(255,255,255,0.9)" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M31 27V31H27" stroke="rgba(255,255,255,0.9)" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M8.2 25V11H15.0C18.0 11 19.8 12.6 19.8 15.2C19.8 17.8 18.0 19.4 15.0 19.4H11.5V25H8.2ZM11.5 16.6H14.6C16.0 16.6 16.7 15.9 16.7 15.2C16.7 14.4 16.0 13.8 14.6 13.8H11.5V16.6Z" fill="#FFFFFF" />
+            <path d="M19.6 11H23.2L25.3 15.3L27.4 11H30.8L27.0 17.8L30.9 25H27.3L25.1 20.4L22.9 25H19.4L23.4 17.7L19.6 11Z" fill="#38BDF8" />
+          </svg>
+        </div>
+        <h1 style="font-size:28px;font-weight:800;letter-spacing:-0.02em;margin:0 0 8px 0;">PRINT <span style="color:#C084FC;">X</span> PRESS</h1>
+        <p style="font-size:11px;font-family:monospace;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin:0 0 24px 0;">Kazipur Gali · Patna Press & 3D Signage Studio</p>
+        <div style="width:220px;height:4px;background:rgba(255,255,255,0.15);border-radius:4px;overflow:hidden;">
+          <div id="native-loader-bar" style="width:40%;height:100%;background:linear-gradient(90deg,#38BDF8,#C084FC,#F43F5E);border-radius:4px;transition:width 0.8s ease;"></div>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
