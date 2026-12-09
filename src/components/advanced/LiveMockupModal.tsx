@@ -48,18 +48,18 @@ export const LiveMockupModal: React.FC<LiveMockupModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-neutral-900/50 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[#101D38]/75 backdrop-blur-sm flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       onClick={onClose}
     >
       <div
-        className="bg-white border border-neutral-200 rounded-2xl max-w-4xl w-full p-6 sm:p-8 relative shadow-2xl overflow-y-auto max-h-[90vh]"
+        className="bg-white border border-[#C4CCD8] rounded-2xl max-w-4xl w-full p-6 sm:p-8 relative shadow-2xl overflow-y-auto max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 text-neutral-500 hover:text-neutral-900 p-2 rounded-lg hover:bg-neutral-100 transition-colors cursor-pointer"
+          className="absolute top-5 right-5 text-[#243C63] hover:text-[#101D38] p-2 rounded-lg hover:bg-[#F3F6FA] transition-colors cursor-pointer"
           aria-label="Close Live Mockup"
         >
           <X className="w-5 h-5" />
@@ -67,15 +67,15 @@ export const LiveMockupModal: React.FC<LiveMockupModalProps> = ({
 
         <div className="space-y-6">
           <div className="space-y-1.5 pr-10">
-            <span className="text-[11px] font-bold text-rose-600 uppercase tracking-[0.14em] block">
+            <span className="text-[11px] font-bold text-[#4388E8] uppercase tracking-[0.14em] block">
               {lang === 'en' ? 'Live Design Mockup' : 'लाइव डिज़ाइन मॉकअप'}
             </span>
-            <h2 className="text-2xl font-extrabold text-neutral-900 tracking-tight">
+            <h2 className="text-2xl font-extrabold text-[#101D38] tracking-tight">
               {lang === 'en'
                 ? 'Preview Your Design on Real Products'
                 : 'वास्तविक उत्पादों पर अपना डिज़ाइन देखें'}
             </h2>
-            <p className="text-xs text-neutral-600">
+            <p className="text-xs text-[#243C63]">
               {lang === 'en'
                 ? 'Upload your artwork or logo to check proportions on flex banners, visiting cards, or shop boards.'
                 : 'फ्लेक्स बैनर, विज़िटिंग कार्ड या शॉप बोर्ड पर अपना डिज़ाइन देखने के लिए अपनी कलाकृति अपलोड करें।'}
@@ -84,9 +84,9 @@ export const LiveMockupModal: React.FC<LiveMockupModalProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Controls */}
-            <div className="space-y-4 bg-[#FAFAF9] border border-neutral-200 rounded-xl p-5">
+            <div className="space-y-4 bg-[#F3F6FA] border border-[#C4CCD8] rounded-xl p-5">
               <div className="space-y-2">
-                <label className="block text-xs font-bold text-neutral-800 uppercase tracking-wider">
+                <label className="block text-xs font-bold text-[#101D38] uppercase tracking-wider">
                   1. Select Product Type
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -97,8 +97,8 @@ export const LiveMockupModal: React.FC<LiveMockupModalProps> = ({
                         onClick={() => setProductType(p)}
                         className={`py-2 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                           productType === p
-                            ? 'bg-neutral-900 text-white'
-                            : 'bg-white text-neutral-700 hover:text-neutral-900 border border-neutral-300'
+                            ? 'bg-[#101D38] text-white'
+                            : 'bg-white text-[#243C63] hover:text-[#101D38] border border-[#C4CCD8]'
                         }`}
                       >
                         {p}
@@ -109,13 +109,13 @@ export const LiveMockupModal: React.FC<LiveMockupModalProps> = ({
               </div>
 
               <div className="space-y-2">
-                <label className="block text-xs font-bold text-neutral-800 uppercase tracking-wider">
+                <label className="block text-xs font-bold text-[#101D38] uppercase tracking-wider">
                   2. Select Approximate Size
                 </label>
                 <select
                   value={sizeOption}
                   onChange={(e) => setSizeOption(e.target.value)}
-                  className="w-full bg-white border border-neutral-300 rounded-xl px-4 py-2.5 text-neutral-900 text-xs font-medium focus:outline-none focus:border-neutral-900"
+                  className="w-full bg-white border border-[#C4CCD8] rounded-xl px-4 py-2.5 text-[#101D38] text-xs font-medium focus:outline-none focus:border-[#4388E8]"
                 >
                   <option value="10x4 ft">Standard Banner (10 x 4 ft)</option>
                   <option value="8x3 ft">Medium Glow Sign (8 x 3 ft)</option>
@@ -127,15 +127,15 @@ export const LiveMockupModal: React.FC<LiveMockupModalProps> = ({
               </div>
 
               <div className="space-y-2">
-                <label className="block text-xs font-bold text-neutral-800 uppercase tracking-wider">
+                <label className="block text-xs font-bold text-[#101D38] uppercase tracking-wider">
                   3. Upload Artwork / Logo
                 </label>
-                <label className="border-2 border-dashed border-neutral-300 hover:border-neutral-900 rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer bg-white transition-colors">
-                  <Upload className="w-7 h-7 text-rose-600 mb-2" />
-                  <span className="text-xs font-bold text-neutral-900">
+                <label className="border-2 border-dashed border-[#C4CCD8] hover:border-[#4388E8] rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer bg-white transition-colors">
+                  <Upload className="w-7 h-7 text-[#4388E8] mb-2" />
+                  <span className="text-xs font-bold text-[#101D38]">
                     Click to upload logo or design file
                   </span>
-                  <span className="text-[11px] text-neutral-500 mt-1">
+                  <span className="text-[11px] text-[#243C63] mt-1">
                     Supports CDR, PDF, AI, PNG, JPG
                   </span>
                   <input
@@ -149,32 +149,32 @@ export const LiveMockupModal: React.FC<LiveMockupModalProps> = ({
             </div>
 
             {/* Mockup Preview Area */}
-            <div className="bg-[#FAFAF9] border border-neutral-200 rounded-xl p-6 flex flex-col justify-between gap-4">
+            <div className="bg-[#F3F6FA] border border-[#C4CCD8] rounded-xl p-6 flex flex-col justify-between gap-4">
               <div>
-                <span className="text-[11px] font-bold text-neutral-500 uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-[#243C63] uppercase tracking-wider">
                   Mockup Preview ({productType})
                 </span>
-                <div className="aspect-[16/10] w-full bg-white rounded-xl border border-neutral-200 mt-3 p-6 flex flex-col items-center justify-center relative overflow-hidden">
+                <div className="aspect-[16/10] w-full bg-white rounded-xl border border-[#C4CCD8] mt-3 p-6 flex flex-col items-center justify-center relative overflow-hidden">
                   {uploadedImage ? (
                     <div className="flex flex-col items-center">
                       <img
                         src={uploadedImage}
                         alt="Uploaded Design"
-                        className="max-h-36 object-contain rounded-lg border border-neutral-200 shadow-sm"
+                        className="max-h-36 object-contain rounded-lg border border-[#C4CCD8] shadow-sm"
                       />
                       <div className="mt-3 text-center">
-                        <span className="px-3 py-1 rounded-md bg-neutral-100 text-neutral-800 text-[11px] font-bold border border-neutral-200">
+                        <span className="px-3 py-1 rounded-md bg-[#F3F6FA] text-[#101D38] text-[11px] font-bold border border-[#C4CCD8]">
                           {productType} · {sizeOption}
                         </span>
                       </div>
                     </div>
                   ) : (
                     <div className="text-center space-y-2">
-                      <ImageIcon className="w-10 h-10 text-neutral-300 mx-auto" />
-                      <p className="text-xs font-semibold text-neutral-600">
+                      <ImageIcon className="w-10 h-10 text-[#C4CCD8] mx-auto" />
+                      <p className="text-xs font-semibold text-[#243C63]">
                         Upload your logo or layout for a print preview
                       </p>
-                      <p className="text-[11px] text-neutral-400">
+                      <p className="text-[11px] text-[#243C63]/70">
                         PRINT X PRESS · Kazipur Gali, Patna
                       </p>
                     </div>
@@ -183,15 +183,15 @@ export const LiveMockupModal: React.FC<LiveMockupModalProps> = ({
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-neutral-200">
+              <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-[#C4CCD8]">
                 <button
                   onClick={() => {
                     onClose();
                     onRequestQuote();
                   }}
-                  className="flex-1 py-3 px-4 rounded-xl bg-white hover:bg-neutral-100 text-neutral-900 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-neutral-300 transition-colors cursor-pointer"
+                  className="flex-1 py-3 px-4 rounded-xl bg-white hover:bg-[#F3F6FA] text-[#101D38] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-[#C4CCD8] transition-colors cursor-pointer"
                 >
-                  <FileText className="w-4 h-4 text-neutral-700" />
+                  <FileText className="w-4 h-4 text-[#4388E8]" />
                   <span>Request Quote</span>
                 </button>
                 <button

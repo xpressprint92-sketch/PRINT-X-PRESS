@@ -1,118 +1,173 @@
 import React, { useEffect, useState } from 'react';
+import { motion } from 'motion/react';
 
 interface AppPreloaderProps {
   onComplete: () => void;
 }
 
+/**
+ * Corporate Navy Blue + Metallic Silver intro logo reveal.
+ */
 export const AppPreloader: React.FC<AppPreloaderProps> = ({ onComplete }) => {
-  const [progress, setProgress] = useState(15);
   const [isFading, setIsFading] = useState(false);
 
   useEffect(() => {
-    // Animate native preloader bar if present
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const nativeBar = document.getElementById('native-loader-bar');
     if (nativeBar) {
       nativeBar.style.width = '100%';
     }
 
-    const t1 = setTimeout(() => setProgress(55), 400);
-    const t2 = setTimeout(() => setProgress(90), 1200);
-    const t3 = setTimeout(() => {
-      setProgress(100);
-      setIsFading(true);
-      const nativePreloader = document.getElementById('native-preloader');
-      if (nativePreloader) {
-        nativePreloader.style.opacity = '0';
-        setTimeout(() => nativePreloader.remove(), 500);
-      }
-      setTimeout(() => {
-        onComplete();
-      }, 500);
-    }, 2000);
-
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
-    };
-  }, [onComplete]);
-
-  const handleManualEnter = () => {
-    setIsFading(true);
     const nativePreloader = document.getElementById('native-preloader');
     if (nativePreloader) {
       nativePreloader.style.opacity = '0';
-      setTimeout(() => nativePreloader.remove(), 500);
+      setTimeout(() => nativePreloader.remove(), 140);
     }
-    setTimeout(() => {
+
+    if (reducedMotion) {
+      setIsFading(true);
+      const t = setTimeout(onComplete, 90);
+      return () => clearTimeout(t);
+    }
+
+    const fadeTimer = setTimeout(() => {
+      setIsFading(true);
+    }, 460);
+
+    const doneTimer = setTimeout(() => {
       onComplete();
-    }, 400);
-  };
+    }, 760);
+
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(doneTimer);
+    };
+  }, [onComplete]);
 
   return (
-    <div
-      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0B0F19] text-white transition-opacity duration-500 ${
-        isFading ? 'opacity-0 pointer-events-none' : 'opacity-100'
+    <motion.div
+      initial={{ opacity: 1 }}
+      animate={isFading ? { opacity: 0, scale: 1.018 } : { opacity: 1, scale: 1 }}
+      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+      onClick={() => {
+        setIsFading(true);
+        setTimeout(onComplete, 140);
+      }}
+      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#101D38] text-white select-none cursor-pointer ${
+        isFading ? 'pointer-events-none' : ''
       }`}
+      aria-label="PRINT X PRESS Studio Intro"
     >
-      {/* Background glow radial */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(124,58,237,0.25)_0%,transparent_70%)] pointer-events-none" />
+      {/* Accent Blue & Silver atmospheric spotlight */}
+      <motion.div
+        initial={{ opacity: 0.25, scale: 0.85 }}
+        animate={{ opacity: 0.85, scale: 1.08 }}
+        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        className="absolute w-[420px] h-[420px] rounded-full blur-[90px] pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(67,136,232,0.34) 0%, rgba(196,204,216,0.18) 42%, rgba(16,29,56,0) 72%)',
+        }}
+        aria-hidden="true"
+      />
 
-      <div className="relative z-10 flex flex-col items-center space-y-8 max-w-md px-6 text-center">
-        {/* CMYK Prism Logo Emblem */}
-        <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-[#1A2035] to-[#0B0F19] shadow-[0_25px_60px_rgba(0,0,0,0.6),0_0_40px_rgba(124,58,237,0.3)] border border-white/20 flex items-center justify-center relative overflow-hidden animate-bounce-slow">
-          <div className="absolute inset-0 bg-gradient-to-tr from-cyan-400/30 via-fuchsia-500/30 to-amber-400/30 animate-spin-slow" />
-          <svg
-            viewBox="0 0 36 36"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="w-12 h-12 relative z-10 drop-shadow-[0_4px_8px_rgba(0,0,0,0.4)]"
-          >
-            <path d="M5 9V5H9" stroke="rgba(255,255,255,0.85)" strokeWidth="1.6" strokeLinecap="round" />
-            <path d="M31 27V31H27" stroke="rgba(255,255,255,0.85)" strokeWidth="1.6" strokeLinecap="round" />
-            <path
-              d="M8.2 25V11H15.0C18.0 11 19.8 12.6 19.8 15.2C19.8 17.8 18.0 19.4 15.0 19.4H11.5V25H8.2ZM11.5 16.6H14.6C16.0 16.6 16.7 15.9 16.7 15.2C16.7 14.4 16.0 13.8 14.6 13.8H11.5V16.6Z"
-              fill="#FFFFFF"
-            />
-            <path
-              d="M19.6 11H23.2L25.3 15.3L27.4 11H30.8L27.0 17.8L30.9 25H27.3L25.1 20.4L22.9 25H19.4L23.4 17.7L19.6 11Z"
-              fill="url(#preloaderGrad)"
-            />
-            <defs>
-              <linearGradient id="preloaderGrad" x1="19.4" y1="11" x2="30.9" y2="25" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#38BDF8" />
-                <stop offset="50%" stopColor="#C084FC" />
-                <stop offset="100%" stopColor="#F43F5E" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
+      <div
+        className="absolute inset-0 pointer-events-none opacity-[0.035]"
+        style={{
+          backgroundImage:
+            'radial-gradient(rgba(196,204,216,0.75) 0.5px, transparent 0.5px)',
+          backgroundSize: '3px 3px',
+        }}
+        aria-hidden="true"
+      />
 
-        <div className="space-y-2">
-          <h1 className="text-3xl font-black tracking-tight text-white">
-            PRINT <span className="bg-gradient-to-r from-[#38BDF8] via-[#C084FC] to-[#F43F5E] bg-clip-text text-transparent">X</span> PRESS
-          </h1>
-          <p className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-white/60">
-            Kazipur Gali · Patna Press &amp; 3D Signage Studio
-          </p>
-        </div>
-
-        {/* Loading Bar */}
-        <div className="w-56 h-2 bg-white/10 rounded-full overflow-hidden p-0.5 border border-white/10">
+      <div className="relative z-10 flex flex-col items-center space-y-5 px-6 text-center">
+        {/* Metallic Silver & Navy Crest */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.88, y: 10 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
+          className="relative w-24 h-24 flex items-center justify-center"
+        >
           <div
-            className="h-full bg-gradient-to-r from-[#38BDF8] via-[#C084FC] to-[#F43F5E] rounded-full transition-all duration-300 ease-out shadow-[0_0_15px_rgba(192,132,252,0.8)]"
-            style={{ width: `${progress}%` }}
+            className="absolute inset-0 rounded-full animate-preloader-orbit"
+            style={{
+              background:
+                'conic-gradient(from 0deg, rgba(67,136,232,0.06), rgba(67,136,232,0.8), rgba(196,204,216,0.9), rgba(67,136,232,0.06))',
+              maskImage: 'radial-gradient(circle, transparent 60%, black 62%)',
+              WebkitMaskImage: 'radial-gradient(circle, transparent 60%, black 62%)',
+            }}
+          />
+
+          <div className="relative w-20 h-20 rounded-[22px] bg-gradient-to-br from-[#243C63] via-[#17284A] to-[#101D38] shadow-[0_20px_50px_rgba(8,15,30,0.75),0_0_32px_rgba(67,136,232,0.26),inset_0_1px_1px_rgba(196,204,216,0.45)] border border-[#C4CCD8]/40 flex items-center justify-center overflow-hidden">
+            <div
+              className="absolute inset-0 opacity-90 mix-blend-screen pointer-events-none"
+              style={{
+                background:
+                  'radial-gradient(circle at 20% 20%, rgba(67,136,232,0.45) 0%, transparent 55%), radial-gradient(circle at 82% 82%, rgba(196,204,216,0.38) 0%, transparent 55%)',
+              }}
+            />
+            <svg
+              viewBox="0 0 36 36"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="w-11 h-11 relative z-10 drop-shadow-[0_3px_8px_rgba(0,0,0,0.5)]"
+            >
+              <path d="M5 9V5H9" stroke="rgba(196,204,216,0.85)" strokeWidth="1.4" strokeLinecap="round" />
+              <path d="M31 27V31H27" stroke="rgba(196,204,216,0.85)" strokeWidth="1.4" strokeLinecap="round" />
+              <path d="M27 5H31V9" stroke="rgba(196,204,216,0.85)" strokeWidth="1.4" strokeLinecap="round" />
+              <path d="M5 27H9V31" stroke="rgba(196,204,216,0.85)" strokeWidth="1.4" strokeLinecap="round" />
+              <path
+                d="M8.0 24.5V10.5H14.8C17.8 10.5 19.6 12.1 19.6 14.7C19.6 17.3 17.8 18.9 14.8 18.9H11.3V24.5H8.0ZM11.3 16.1H14.4C15.8 16.1 16.5 15.4 16.5 14.7C16.5 13.9 15.8 13.3 14.4 13.3H11.3V16.1Z"
+                fill="#FFFFFF"
+              />
+              <path
+                d="M19.4 10.5H23.0L25.1 14.8L27.2 10.5H30.6L26.8 17.3L30.7 24.5H27.1L24.9 19.9L22.7 24.5H19.2L23.2 17.2L19.4 10.5Z"
+                fill="url(#introNavySilverGrad)"
+              />
+              <rect x="7" y="28.2" width="5.2" height="2.1" rx="0.6" fill="#4388E8" />
+              <rect x="12.6" y="28.2" width="5.2" height="2.1" rx="0.6" fill="#C4CCD8" />
+              <rect x="18.2" y="28.2" width="5.2" height="2.1" rx="0.6" fill="#FFFFFF" />
+              <rect x="23.8" y="28.2" width="5.2" height="2.1" rx="0.6" fill="#243C63" />
+              <defs>
+                <linearGradient id="introNavySilverGrad" x1="19.2" y1="10.5" x2="30.7" y2="24.5" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#4388E8" />
+                  <stop offset="55%" stopColor="#C4CCD8" />
+                  <stop offset="100%" stopColor="#FFFFFF" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          className="space-y-1.5"
+        >
+          <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white font-['Bricolage_Grotesque',sans-serif]">
+            PRINT{' '}
+            <span className="bg-gradient-to-r from-[#4388E8] via-[#C4CCD8] to-[#FFFFFF] bg-clip-text text-transparent">
+              X
+            </span>{' '}
+            PRESS
+          </div>
+          <p className="text-[10px] font-mono font-semibold tracking-[0.26em] uppercase text-[#C4CCD8]">
+            WE TURN IDEAS INTO IMPACT
+          </p>
+        </motion.div>
+
+        {/* Hairline Accent Blue + Silver illumination sweep */}
+        <div className="w-44 h-[2px] bg-[#C4CCD8]/20 rounded-full overflow-hidden">
+          <motion.div
+            initial={{ x: '-100%' }}
+            animate={{ x: '0%' }}
+            transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+            className="h-full w-full bg-gradient-to-r from-[#4388E8] via-[#C4CCD8] to-[#FFFFFF] rounded-full"
           />
         </div>
-
-        <button
-          type="button"
-          onClick={handleManualEnter}
-          className="px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold tracking-wider uppercase text-white/90 border border-white/20 transition-all cursor-pointer shadow-[0_10px_25px_rgba(0,0,0,0.4)]"
-        >
-          Enter Print Studio →
-        </button>
       </div>
-    </div>
+    </motion.div>
   );
 };

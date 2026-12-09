@@ -130,8 +130,8 @@ const PatnaDirectionsLayer: React.FC<RouteOverlayProps> = ({
 
         const createdLines = primaryRoute.createPolylines({
           polylineOptions: {
-            strokeColor: '#1d4ed8',
-            strokeOpacity: 0.92,
+            strokeColor: '#4388E8',
+            strokeOpacity: 0.94,
             strokeWeight: 5,
           },
         });
@@ -256,19 +256,19 @@ const PatnaOriginSearchInput: React.FC<OriginAutocompleteProps> = ({
 
   return (
     <div className="relative flex-1 min-w-[220px]">
-      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-rose-600" />
+      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#4388E8]" />
       <input
         type="text"
         value={searchValue}
         onChange={(e) => handleInputChange(e.target.value)}
         placeholder="Enter your starting landmark in Patna..."
-        className="w-full bg-white border border-neutral-200 rounded-xl pl-9 pr-8 py-2 text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-rose-600"
+        className="w-full bg-white border border-[#C4CCD8] rounded-xl pl-9 pr-8 py-2 text-xs text-[#101D38] placeholder:text-[#243C63]/55 focus:outline-none focus:border-[#4388E8]"
       />
       {searching && (
-        <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 animate-spin text-rose-600" />
+        <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 animate-spin text-[#4388E8]" />
       )}
       {suggestions.length > 0 && (
-        <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-neutral-200 rounded-xl overflow-hidden shadow-xl z-30">
+        <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-[#C4CCD8] rounded-xl overflow-hidden shadow-xl z-30">
           {suggestions.map((s, idx) => {
             const label = s.placePrediction?.text?.text || 'Patna Location';
             return (
@@ -276,9 +276,9 @@ const PatnaOriginSearchInput: React.FC<OriginAutocompleteProps> = ({
                 key={s.placePrediction?.placeId || idx}
                 type="button"
                 onClick={() => handlePickSuggestion(s)}
-                className="w-full text-left px-3 py-2 text-xs text-neutral-800 hover:bg-neutral-50 border-b border-neutral-100 last:border-b-0 flex items-center gap-2 cursor-pointer"
+                className="w-full text-left px-3 py-2 text-xs text-[#101D38] hover:bg-[#F3F6FA] border-b border-[#C4CCD8]/50 last:border-b-0 flex items-center gap-2 cursor-pointer"
               >
-                <MapPin className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-[#4388E8] shrink-0" />
                 <span className="truncate">{label}</span>
               </button>
             );
@@ -305,7 +305,7 @@ const StoreLocationResolver: React.FC<{
     (async () => {
       try {
         const { places } = await placesLib.Place.searchByText({
-          textQuery: 'Kazipur Road Bhikhana Pahari Patna Bihar',
+          textQuery: 'Shankar Press Kazipur Naya Tola Patna Bihar 800004',
           fields: ['location'],
           locationBias: {
             center: DEFAULT_STORE_COORDS,
@@ -361,7 +361,7 @@ export const PatnaInteractiveMap: React.FC<PatnaInteractiveMapProps> = ({
   const [routeLoading, setRouteLoading] = useState(false);
 
   const googleDirectionsHref = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-    'Kazipur Gali, Bhikhana Pahari, Patna, Bihar'
+    'Near Shankar Press, Kazipur Naya Tola, Patna, Bihar 800004'
   )}${
     selectedOrigin
       ? `&origin=${selectedOrigin.lat},${selectedOrigin.lng}`
@@ -395,16 +395,16 @@ export const PatnaInteractiveMap: React.FC<PatnaInteractiveMapProps> = ({
 
   if (!apiKey) {
     return (
-      <div className="h-[360px] rounded-2xl bg-[#FAFAF9] border border-neutral-200 flex flex-col items-center justify-center p-6 text-center space-y-3">
-        <MapPin className="w-8 h-8 text-rose-600" />
-        <p className="text-sm font-semibold text-neutral-900">
+      <div className="h-[360px] rounded-2xl bg-[#F3F6FA] border border-[#C4CCD8] flex flex-col items-center justify-center p-6 text-center space-y-3">
+        <MapPin className="w-8 h-8 text-[#4388E8]" />
+        <p className="text-sm font-semibold text-[#101D38]">
           Google Maps Interactive View Requires API Key
         </p>
         <a
           href={BUSINESS_INFO.mapUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="px-4 py-2 rounded-xl bg-neutral-900 text-white text-xs font-bold inline-flex items-center gap-1.5"
+          className="px-4 py-2 rounded-xl bg-[#101D38] hover:bg-[#243C63] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
         >
           <span>Open PRINT X PRESS on Google Maps</span>
           <ExternalLink className="w-3.5 h-3.5" />
@@ -421,9 +421,9 @@ export const PatnaInteractiveMap: React.FC<PatnaInteractiveMapProps> = ({
       region="IN"
     >
       <StoreLocationResolver onResolved={setStoreCoords} />
-      <div className="rounded-2xl bg-white border border-neutral-200 overflow-hidden shadow-sm space-y-0">
+      <div className="rounded-2xl bg-white border border-[#C4CCD8] overflow-hidden shadow-sm space-y-0">
         {/* Route Origin & Mode Controls */}
-        <div className="p-3 sm:p-4 border-b border-neutral-200 space-y-3 bg-[#FAFAF9]">
+        <div className="p-3 sm:p-4 border-b border-[#C4CCD8] space-y-3 bg-[#F3F6FA]">
           <div className="flex flex-wrap items-center gap-2">
             <PatnaOriginSearchInput
               biasCenter={storeCoords}
@@ -435,9 +435,9 @@ export const PatnaInteractiveMap: React.FC<PatnaInteractiveMapProps> = ({
             <button
               type="button"
               onClick={handleUseMyLocation}
-              className="px-3 py-2 rounded-xl bg-white hover:bg-neutral-50 border border-neutral-200 text-xs font-semibold text-emerald-700 flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+              className="px-3 py-2 rounded-xl bg-white hover:bg-[#F3F6FA] border border-[#C4CCD8] text-xs font-semibold text-[#101D38] flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
             >
-              <LocateFixed className="w-3.5 h-3.5" />
+              <LocateFixed className="w-3.5 h-3.5 text-[#4388E8]" />
               <span>{lang === 'en' ? 'My GPS' : 'मेरा GPS'}</span>
             </button>
             <button
@@ -446,8 +446,8 @@ export const PatnaInteractiveMap: React.FC<PatnaInteractiveMapProps> = ({
                 setInfoOpen(true);
                 setRecenterNonce((n) => n + 1);
               }}
-              className="px-3 py-2 rounded-xl bg-white hover:bg-neutral-50 border border-neutral-200 text-xs font-semibold text-rose-600 flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-              title="Center map on Kazipur Gali, Bhikhana Pahari"
+              className="px-3 py-2 rounded-xl bg-white hover:bg-[#F3F6FA] border border-[#C4CCD8] text-xs font-semibold text-[#4388E8] flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+              title="Center map on Near Shankar Press, Kazipur Naya Tola"
             >
               <Crosshair className="w-3.5 h-3.5" />
               <span>{lang === 'en' ? 'Store Pin' : 'दुकान पिन'}</span>
@@ -464,8 +464,8 @@ export const PatnaInteractiveMap: React.FC<PatnaInteractiveMapProps> = ({
                   onClick={() => setSelectedOrigin({ ...p.coords, label: p.label })}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors ${
                     active
-                      ? 'bg-neutral-900 text-white'
-                      : 'bg-white text-neutral-700 hover:text-neutral-950 border border-neutral-200'
+                      ? 'bg-[#101D38] text-white'
+                      : 'bg-white text-[#243C63] hover:text-[#101D38] border border-[#C4CCD8]'
                   }`}
                 >
                   From {p.label}
@@ -474,7 +474,7 @@ export const PatnaInteractiveMap: React.FC<PatnaInteractiveMapProps> = ({
             })}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-neutral-200">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#C4CCD8]/70">
             <div className="flex items-center gap-1.5">
               {(
                 [
@@ -489,8 +489,8 @@ export const PatnaInteractiveMap: React.FC<PatnaInteractiveMapProps> = ({
                   onClick={() => setTravelMode(mode.id)}
                   className={`px-2.5 py-1 rounded-md text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors ${
                     travelMode === mode.id
-                      ? 'bg-rose-50 text-rose-700 border border-rose-200'
-                      : 'text-neutral-600 hover:text-neutral-950 border border-transparent'
+                      ? 'bg-[#4388E8]/12 text-[#101D38] border border-[#4388E8]/40'
+                      : 'text-[#243C63] hover:text-[#101D38] border border-transparent'
                   }`}
                 >
                   {mode.label}
@@ -500,7 +500,7 @@ export const PatnaInteractiveMap: React.FC<PatnaInteractiveMapProps> = ({
 
             <div className="flex items-center gap-3">
               {routeLoading && (
-                <span className="text-[11px] text-blue-700 flex items-center gap-1">
+                <span className="text-[11px] text-[#4388E8] flex items-center gap-1">
                   <Loader2 className="w-3 h-3 animate-spin" />
                   Calculating route...
                 </span>
@@ -510,7 +510,7 @@ export const PatnaInteractiveMap: React.FC<PatnaInteractiveMapProps> = ({
                 <div className="flex items-center gap-2 text-xs font-mono font-semibold text-emerald-700 tabular-nums">
                   <Navigation className="w-3.5 h-3.5 text-emerald-600" />
                   <span>{routeSummary.distanceText}</span>
-                  <span className="text-neutral-300">·</span>
+                  <span className="text-[#C4CCD8]">·</span>
                   <span className="flex items-center gap-1">
                     <Clock className="w-3 h-3" />
                     {routeSummary.durationText}
@@ -522,7 +522,7 @@ export const PatnaInteractiveMap: React.FC<PatnaInteractiveMapProps> = ({
                 href={googleDirectionsHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold whitespace-nowrap transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#4388E8] hover:bg-[#243C63] text-white text-[11px] font-bold whitespace-nowrap transition-colors"
               >
                 <span>Open Directions</span>
                 <ExternalLink className="w-3 h-3" />
@@ -531,8 +531,8 @@ export const PatnaInteractiveMap: React.FC<PatnaInteractiveMapProps> = ({
           </div>
 
           {routeError && (
-            <div className="text-xs text-rose-700 flex items-center gap-1.5">
-              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+            <div className="text-xs text-[#243C63] flex items-center gap-1.5">
+              <AlertCircle className="w-3.5 h-3.5 text-[#4388E8] shrink-0" />
               <span>{routeError}</span>
             </div>
           )}
@@ -548,16 +548,15 @@ export const PatnaInteractiveMap: React.FC<PatnaInteractiveMapProps> = ({
             gestureHandling="greedy"
             className="w-full h-full"
           >
-            {/* Store Marker at Kazipur Gali, Bhikhana Pahari */}
             <AdvancedMarker
               position={storeCoords}
               onClick={() => setInfoOpen((v) => !v)}
-              title="PRINT X PRESS, Kazipur Gali, Bhikhana Pahari, Patna"
+              title="PRINT X PRESS, Near Shankar Press, Kazipur Naya Tola, Patna"
             >
               <Pin
-                background="#e11d48"
-                borderColor="#fff1f2"
-                glyphColor="#ffffff"
+                background="#101D38"
+                borderColor="#C4CCD8"
+                glyphColor="#FFFFFF"
               />
             </AdvancedMarker>
 
@@ -568,9 +567,9 @@ export const PatnaInteractiveMap: React.FC<PatnaInteractiveMapProps> = ({
                 title={selectedOrigin.label}
               >
                 <Pin
-                  background="#059669"
-                  borderColor="#ecfdf5"
-                  glyphColor="#ffffff"
+                  background="#4388E8"
+                  borderColor="#FFFFFF"
+                  glyphColor="#FFFFFF"
                 />
               </AdvancedMarker>
             )}
@@ -580,18 +579,18 @@ export const PatnaInteractiveMap: React.FC<PatnaInteractiveMapProps> = ({
                 position={storeCoords}
                 onCloseClick={() => setInfoOpen(false)}
               >
-                <div className="p-1.5 text-neutral-900 max-w-[240px] space-y-1">
-                  <div className="font-black text-xs text-rose-600">
+                <div className="p-1.5 text-[#101D38] max-w-[240px] space-y-1">
+                  <div className="font-black text-xs text-[#101D38]">
                     PRINT X PRESS (Patna)
                   </div>
-                  <p className="text-[11px] text-neutral-700 leading-snug">
-                    Kazipur Gali, Bhikhana Pahari, Patna · Open 9 AM – 9 PM Daily
+                  <p className="text-[11px] text-[#243C63] leading-snug">
+                    Near Shankar Press, Kazipur Naya Tola, Patna 800004 · Open 9 AM – 9 PM Daily
                   </p>
                   <a
                     href={googleDirectionsHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-700 hover:underline"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[#4388E8] hover:underline"
                   >
                     <span>Turn-by-Turn Navigation →</span>
                   </a>

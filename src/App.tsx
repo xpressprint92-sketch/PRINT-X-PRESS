@@ -3,51 +3,79 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
-import { PrintStoreProvider, usePrintStore, OrderItem } from './context/PrintStore';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
+import { PrintStoreProvider, usePrintStore } from './context/PrintStore';
+import { SERVICES_DATA } from './data/printingData';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { ThreeDPrintStudioSection } from './components/ThreeDPrintStudio';
 import { ServicesCatalog } from './components/ServicesCatalog';
-import { PortfolioGallery } from './components/PortfolioGallery';
-import { ThreeDPrintStudioSection, ThreeDPrintStudioModal } from './components/ThreeDPrintStudio';
+import { ShopPhotoStudio } from './components/ShopPhotoStudio';
 import { MaterialGuide } from './components/MaterialGuide';
 import { TestimonialsAndReviews } from './components/TestimonialsAndReviews';
 import { FAQSection } from './components/FAQSection';
 import { ContactAndMap } from './components/ContactAndMap';
 import { Footer } from './components/Footer';
 import { FloatingWhatsAppBar } from './components/FloatingWhatsAppBar';
-import { DesignPreviewModal } from './components/DesignPreviewModal';
-import { LiveVoiceTranslator } from './components/LiveVoiceTranslator';
-import { PatnaMapExplorer } from './components/PatnaMapExplorer';
 import { QuoteSection } from './components/QuoteSection';
 import { PrintTipsSection } from './components/PrintTipsSection';
 import { PrintingKnowledgeHub } from './components/PrintingKnowledgeHub';
 import { AppPreloader } from './components/AppPreloader';
-
-// Advanced Modals
-import { LiveTrackerModal } from './components/advanced/LiveTrackerModal';
-import { DesignProofModal } from './components/advanced/DesignProofModal';
-import { QrCodeGeneratorModal } from './components/advanced/QrCodeGeneratorModal';
-import { CustomerDashboardModal } from './components/advanced/CustomerDashboardModal';
-import { OnlineDesignStudioModal } from './components/advanced/OnlineDesignStudioModal';
-import { BusinessPortalModal } from './components/advanced/BusinessPortalModal';
-
-// Feature Modals
-import { LiveMockupModal } from './components/advanced/LiveMockupModal';
-import { MaterialComparisonModal } from './components/advanced/MaterialComparisonModal';
-import { DigitalVisitingCardModal } from './components/advanced/DigitalVisitingCardModal';
-import { PincodeCheckModal } from './components/advanced/PincodeCheckModal';
-import { CustomerLoyaltyModal } from './components/advanced/CustomerLoyaltyModal';
 import { AbstractMotionBackground } from './components/advanced/AbstractMotionBackground';
-import { GlobalSearchModal } from './components/advanced/GlobalSearchModal';
+import { ScrollReveal } from './components/common/ScrollReveal';
+import { CustomCursor } from './components/common/CustomCursor';
+import { DesignStudioSection } from './components/sections/DesignStudioSection';
+import { InstantQuoteSection } from './components/sections/InstantQuoteSection';
+import { PrintInspectSection } from './components/sections/PrintInspectSection';
+import { DesignApprovalSection } from './components/sections/DesignApprovalSection';
+import { SignagePreviewSection } from './components/sections/SignagePreviewSection';
+
+// Lazy-loaded heavy modals & map explorer for fast initial bundle & Lighthouse score
+const PatnaMapExplorer = lazy(() =>
+  import('./components/PatnaMapExplorer').then((m) => ({ default: m.PatnaMapExplorer }))
+);
+const ThreeDPrintStudioModal = lazy(() =>
+  import('./components/ThreeDPrintStudio').then((m) => ({ default: m.ThreeDPrintStudioModal }))
+);
+const DesignPreviewModal = lazy(() =>
+  import('./components/DesignPreviewModal').then((m) => ({ default: m.DesignPreviewModal }))
+);
+const LiveTrackerModal = lazy(() =>
+  import('./components/advanced/LiveTrackerModal').then((m) => ({ default: m.LiveTrackerModal }))
+);
+const DesignProofModal = lazy(() =>
+  import('./components/advanced/DesignProofModal').then((m) => ({ default: m.DesignProofModal }))
+);
+const QrCodeGeneratorModal = lazy(() =>
+  import('./components/advanced/QrCodeGeneratorModal').then((m) => ({ default: m.QrCodeGeneratorModal }))
+);
+const OnlineDesignStudioModal = lazy(() =>
+  import('./components/advanced/OnlineDesignStudioModal').then((m) => ({ default: m.OnlineDesignStudioModal }))
+);
+const BusinessPortalModal = lazy(() =>
+  import('./components/advanced/BusinessPortalModal').then((m) => ({ default: m.BusinessPortalModal }))
+);
+const LiveMockupModal = lazy(() =>
+  import('./components/advanced/LiveMockupModal').then((m) => ({ default: m.LiveMockupModal }))
+);
+const MaterialComparisonModal = lazy(() =>
+  import('./components/advanced/MaterialComparisonModal').then((m) => ({ default: m.MaterialComparisonModal }))
+);
+const DigitalVisitingCardModal = lazy(() =>
+  import('./components/advanced/DigitalVisitingCardModal').then((m) => ({ default: m.DigitalVisitingCardModal }))
+);
+const PincodeCheckModal = lazy(() =>
+  import('./components/advanced/PincodeCheckModal').then((m) => ({ default: m.PincodeCheckModal }))
+);
+const CustomerLoyaltyModal = lazy(() =>
+  import('./components/advanced/CustomerLoyaltyModal').then((m) => ({ default: m.CustomerLoyaltyModal }))
+);
 
 function AppContent() {
   const [lang, setLang] = useState<'en' | 'hi'>('en');
   const [isDesignPreviewOpen, setIsDesignPreviewOpen] = useState(false);
 
   const {
-    isDashboardOpen,
-    setIsDashboardOpen,
     isTrackerOpen,
     setIsTrackerOpen,
     isDesignStudioOpen,
@@ -56,6 +84,7 @@ function AppContent() {
     setIsBusinessPortalOpen,
     isQrModalOpen,
     setIsQrModalOpen,
+    setQuoteDraft,
   } = usePrintStore();
 
   const [isProofModalOpen, setIsProofModalOpen] = useState(false);
@@ -64,7 +93,6 @@ function AppContent() {
   const [isVisitingCardOpen, setIsVisitingCardOpen] = useState(false);
   const [isPincodeCheckOpen, setIsPincodeCheckOpen] = useState(false);
   const [isLoyaltyOpen, setIsLoyaltyOpen] = useState(false);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [is3dStudioOpen, setIs3dStudioOpen] = useState(false);
   const [quotaExceeded, setQuotaExceeded] = useState(false);
 
@@ -92,19 +120,22 @@ function AppContent() {
     }
   };
 
-  const handleSelectServiceForQuote = (_slug: string) => {
-    scrollToQuote();
-  };
-
-  const handleReorderFromDashboard = (_order: OrderItem) => {
-    setIsDashboardOpen(false);
+  const handleSelectServiceForQuote = (slug: string) => {
+    const matched = SERVICES_DATA.find((s) => s.slug === slug);
+    if (matched) {
+      setQuoteDraft({
+        service: matched.title,
+        nonce: Date.now(),
+      });
+    }
     scrollToQuote();
   };
 
   const [isLoading, setIsLoading] = useState(true);
 
   return (
-    <div className="min-h-screen bg-[#F3F4FA] text-[#0B0F19] flex flex-col font-sans selection:bg-[#7C3AED] selection:text-white pb-20 md:pb-0 relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#F3F6FA] text-[#101D38] flex flex-col font-sans selection:bg-[#4388E8] selection:text-white pb-20 md:pb-0 relative overflow-x-hidden">
+      <CustomCursor />
       {isLoading && <AppPreloader onComplete={() => setIsLoading(false)} />}
 
       {/* Pearl Porcelain & Subtle Prism Architectural Canvas */}
@@ -112,7 +143,7 @@ function AppContent() {
 
       {/* Google Maps Demo Key Quota Warning Banner (only shown when triggered) */}
       {quotaExceeded && (
-        <div className="sticky top-0 z-50 bg-amber-50 border-b border-amber-200 px-4 py-2 text-center text-sm text-amber-900">
+        <div className="sticky top-0 z-50 bg-[#101D38] border-b border-[#C4CCD8]/30 px-4 py-2 text-center text-sm text-[#FFFFFF]">
           Google Maps Platform features are temporarily limited due to usage quota. Try again later or{' '}
           <a
             href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
@@ -133,183 +164,226 @@ function AppContent() {
           lang={lang}
           onToggleLang={toggleLanguage}
           onRequestQuote={scrollToQuote}
-          onOpenDashboard={() => setIsDashboardOpen(true)}
           onOpenMockup={() => setIsMockupOpen(true)}
           onOpenMaterialComp={() => setIsMaterialCompOpen(true)}
           onOpenVisitingCard={() => setIsVisitingCardOpen(true)}
           onOpenLoyalty={() => setIsLoyaltyOpen(true)}
-          onOpenSearch={() => setIsSearchOpen(true)}
         />
 
         {/* Main Content Sections */}
         <main className="flex-1">
-          {/* Sculptural Light Porcelain Hero */}
+          {/* Ultra-Premium Cinematic Hero */}
           <Hero
             lang={lang}
             onToggleLang={toggleLanguage}
             onRequestQuote={scrollToQuote}
             onExploreServices={scrollToServices}
-            onOpenSearch={() => setIsSearchOpen(true)}
-            onOpenDashboard={() => setIsDashboardOpen(true)}
             onOpenMockup={() => setIsMockupOpen(true)}
             onOpenMaterialComp={() => setIsMaterialCompOpen(true)}
             onOpenVisitingCard={() => setIsVisitingCardOpen(true)}
           />
 
+          {/* Interactive 3D Product Configurator placed immediately after Hero */}
+          <ScrollReveal>
+            <ThreeDPrintStudioSection
+              lang={lang}
+              onOpenModalStudio={() => setIs3dStudioOpen(true)}
+            />
+          </ScrollReveal>
+
           {/* Services & Catalog */}
-          <ServicesCatalog
+          <ScrollReveal>
+            <ServicesCatalog
+              lang={lang}
+              onSelectForQuote={handleSelectServiceForQuote}
+            />
+          </ScrollReveal>
+
+          {/* 01. DESIGN — Independent Online Design Studio */}
+          <DesignStudioSection lang={lang} onToggleLang={toggleLanguage} />
+
+          {/* 02. QUOTE — Independent Instant Quotation Generator */}
+          <InstantQuoteSection
             lang={lang}
-            onSelectForQuote={handleSelectServiceForQuote}
+            onOpenMaterialComp={() => setIsMaterialCompOpen(true)}
           />
 
-          {/* Portfolio & Real Projects */}
-          <PortfolioGallery lang={lang} />
+          {/* 03. INSPECT — Independent Print File Inspection */}
+          <PrintInspectSection lang={lang} />
 
-          {/* Interactive 3D Product Studio Section */}
-          <ThreeDPrintStudioSection
+          {/* 04. APPROVE — Independent Design Approval */}
+          <DesignApprovalSection
             lang={lang}
-            onOpenModalStudio={() => setIs3dStudioOpen(true)}
+            onOpenProofModal={() => setIsProofModalOpen(true)}
           />
+
+          {/* 05. AR / 3D PREVIEW — Independent Storefront Signage Preview */}
+          <SignagePreviewSection
+            lang={lang}
+            onOpen3dStudio={() => setIs3dStudioOpen(true)}
+          />
+
+          {/* Interactive Customer Shop Photo Upload & Signage Studio */}
+          <ScrollReveal>
+            <ShopPhotoStudio lang={lang} />
+          </ScrollReveal>
 
           {/* Materials & GSM Technical Guide */}
-          <MaterialGuide lang={lang} />
+          <ScrollReveal>
+            <MaterialGuide lang={lang} />
+          </ScrollReveal>
 
           {/* Print Preparation Tips */}
-          <PrintTipsSection lang={lang} />
+          <ScrollReveal>
+            <PrintTipsSection lang={lang} />
+          </ScrollReveal>
 
           {/* Printing Knowledge Hub */}
-          <PrintingKnowledgeHub lang={lang} />
+          <ScrollReveal>
+            <PrintingKnowledgeHub lang={lang} />
+          </ScrollReveal>
 
           {/* Interactive Google Maps Patna Route Explorer */}
-          <PatnaMapExplorer lang={lang} />
+          <ScrollReveal>
+            <Suspense fallback={<div className="py-24 bg-white border-b border-[#C4CCD8]/50" />}>
+              <PatnaMapExplorer lang={lang} />
+            </Suspense>
+          </ScrollReveal>
 
           {/* Testimonials & Reviews */}
-          <TestimonialsAndReviews lang={lang} />
+          <ScrollReveal>
+            <TestimonialsAndReviews lang={lang} />
+          </ScrollReveal>
 
           {/* Frequently Asked Questions */}
-          <FAQSection lang={lang} />
+          <ScrollReveal>
+            <FAQSection lang={lang} />
+          </ScrollReveal>
 
           {/* File Upload / Custom Quote Section */}
-          <QuoteSection lang={lang} />
+          <ScrollReveal>
+            <QuoteSection lang={lang} />
+          </ScrollReveal>
 
           {/* Store Location, Map, and Contact */}
-          <ContactAndMap lang={lang} />
+          <ScrollReveal>
+            <ContactAndMap lang={lang} />
+          </ScrollReveal>
         </main>
 
         {/* Quiet Footer */}
         <Footer lang={lang} />
 
-        {/* Bottom Sticky Action Bar on Mobile & Floating WhatsApp on Desktop */}
+        {/* Bottom Sticky Action Bar on Mobile */}
         <FloatingWhatsAppBar
           lang={lang}
           onRequestQuote={scrollToQuote}
-          onOpenDashboard={() => setIsDashboardOpen(true)}
         />
 
-        {/* Standalone Live Voice Translator Widget */}
-        <LiveVoiceTranslator lang={lang} />
+        {/* Lazy-Loaded Modals */}
+        <Suspense fallback={null}>
+          {isDesignPreviewOpen && (
+            <DesignPreviewModal
+              isOpen={isDesignPreviewOpen}
+              onClose={() => setIsDesignPreviewOpen(false)}
+              lang={lang}
+              onOpen3dStudio={() => {
+                setIsDesignPreviewOpen(false);
+                setIs3dStudioOpen(true);
+              }}
+            />
+          )}
 
-        {/* Interactive Design & Mockup Preview Modal */}
-        <DesignPreviewModal
-          isOpen={isDesignPreviewOpen}
-          onClose={() => setIsDesignPreviewOpen(false)}
-          lang={lang}
-          onOpen3dStudio={() => {
-            setIsDesignPreviewOpen(false);
-            setIs3dStudioOpen(true);
-          }}
-        />
+          {is3dStudioOpen && (
+            <ThreeDPrintStudioModal
+              isOpen={is3dStudioOpen}
+              onClose={() => setIs3dStudioOpen(false)}
+              lang={lang}
+            />
+          )}
 
-        {/* Interactive 3D Studio Modal */}
-        <ThreeDPrintStudioModal
-          isOpen={is3dStudioOpen}
-          onClose={() => setIs3dStudioOpen(false)}
-          lang={lang}
-        />
+          {isTrackerOpen && (
+            <LiveTrackerModal
+              isOpen={isTrackerOpen}
+              onClose={() => setIsTrackerOpen(false)}
+              lang={lang}
+            />
+          )}
 
-        {/* Advanced Modals */}
-        <LiveTrackerModal
-          isOpen={isTrackerOpen}
-          onClose={() => setIsTrackerOpen(false)}
-          lang={lang}
-        />
+          {isProofModalOpen && (
+            <DesignProofModal
+              isOpen={isProofModalOpen}
+              onClose={() => setIsProofModalOpen(false)}
+              lang={lang}
+            />
+          )}
 
-        <DesignProofModal
-          isOpen={isProofModalOpen}
-          onClose={() => setIsProofModalOpen(false)}
-          lang={lang}
-        />
+          {isQrModalOpen && (
+            <QrCodeGeneratorModal
+              isOpen={isQrModalOpen}
+              onClose={() => setIsQrModalOpen(false)}
+              lang={lang}
+            />
+          )}
 
-        <QrCodeGeneratorModal
-          isOpen={isQrModalOpen}
-          onClose={() => setIsQrModalOpen(false)}
-          lang={lang}
-        />
+          {isDesignStudioOpen && (
+            <OnlineDesignStudioModal
+              isOpen={isDesignStudioOpen}
+              onClose={() => setIsDesignStudioOpen(false)}
+              lang={lang}
+            />
+          )}
 
-        <CustomerDashboardModal
-          isOpen={isDashboardOpen}
-          onClose={() => setIsDashboardOpen(false)}
-          lang={lang}
-          onOpenTracker={() => {
-            setIsDashboardOpen(false);
-            setIsTrackerOpen(true);
-          }}
-          onOpenProofs={() => {
-            setIsDashboardOpen(false);
-            setIsProofModalOpen(true);
-          }}
-          onOpenReorder={handleReorderFromDashboard}
-        />
+          {isBusinessPortalOpen && (
+            <BusinessPortalModal
+              isOpen={isBusinessPortalOpen}
+              onClose={() => setIsBusinessPortalOpen(false)}
+              lang={lang}
+            />
+          )}
 
-        <OnlineDesignStudioModal
-          isOpen={isDesignStudioOpen}
-          onClose={() => setIsDesignStudioOpen(false)}
-          lang={lang}
-        />
+          {isMockupOpen && (
+            <LiveMockupModal
+              isOpen={isMockupOpen}
+              onClose={() => setIsMockupOpen(false)}
+              lang={lang}
+              onRequestQuote={scrollToQuote}
+            />
+          )}
 
-        <BusinessPortalModal
-          isOpen={isBusinessPortalOpen}
-          onClose={() => setIsBusinessPortalOpen(false)}
-          lang={lang}
-        />
+          {isMaterialCompOpen && (
+            <MaterialComparisonModal
+              isOpen={isMaterialCompOpen}
+              onClose={() => setIsMaterialCompOpen(false)}
+              lang={lang}
+              onRequestQuote={scrollToQuote}
+            />
+          )}
 
-        <LiveMockupModal
-          isOpen={isMockupOpen}
-          onClose={() => setIsMockupOpen(false)}
-          lang={lang}
-          onRequestQuote={scrollToQuote}
-        />
+          {isVisitingCardOpen && (
+            <DigitalVisitingCardModal
+              isOpen={isVisitingCardOpen}
+              onClose={() => setIsVisitingCardOpen(false)}
+              lang={lang}
+            />
+          )}
 
-        <MaterialComparisonModal
-          isOpen={isMaterialCompOpen}
-          onClose={() => setIsMaterialCompOpen(false)}
-          lang={lang}
-          onRequestQuote={scrollToQuote}
-        />
+          {isPincodeCheckOpen && (
+            <PincodeCheckModal
+              isOpen={isPincodeCheckOpen}
+              onClose={() => setIsPincodeCheckOpen(false)}
+              lang={lang}
+            />
+          )}
 
-        <DigitalVisitingCardModal
-          isOpen={isVisitingCardOpen}
-          onClose={() => setIsVisitingCardOpen(false)}
-          lang={lang}
-        />
-
-        <PincodeCheckModal
-          isOpen={isPincodeCheckOpen}
-          onClose={() => setIsPincodeCheckOpen(false)}
-          lang={lang}
-        />
-
-        <CustomerLoyaltyModal
-          isOpen={isLoyaltyOpen}
-          onClose={() => setIsLoyaltyOpen(false)}
-          lang={lang}
-        />
-
-        <GlobalSearchModal
-          isOpen={isSearchOpen}
-          onClose={() => setIsSearchOpen(false)}
-          lang={lang}
-        />
+          {isLoyaltyOpen && (
+            <CustomerLoyaltyModal
+              isOpen={isLoyaltyOpen}
+              onClose={() => setIsLoyaltyOpen(false)}
+              lang={lang}
+            />
+          )}
+        </Suspense>
       </div>
     </div>
   );

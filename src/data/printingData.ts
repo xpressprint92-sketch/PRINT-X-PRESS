@@ -1,8 +1,4 @@
 import { ServiceItem, PortfolioItem, TestimonialItem, FAQItem, MaterialGuideItem } from '../types';
-import heroFlexImage from '../assets/images/hero_flex_printing_press_1791205783493.jpg';
-import glowSignImage from '../assets/images/glow_sign_board_led_1791205796398.jpg';
-import businessCardsImage from '../assets/images/business_cards_banners_1791205834047.jpg';
-import customMerchImage from '../assets/images/custom_merchandise_print_1791205820487.jpg';
 
 export interface KnowledgeArticleItem {
   id: string;
@@ -66,12 +62,12 @@ export const BUSINESS_INFO = {
   phoneSecondaryDisplay: '+91 74885 74905',
   phoneAlternate: '+919263722075',
   email: 'xpressprint92@gmail.com',
-  address: 'Kazipur Gali, Bhikhana Pahari, Patna, Bihar 800016',
-  addressHi: 'काजीपुर गली, भिखाना पहाड़ी, पटना, बिहार 800016',
-  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Kazipur+Gali+Bhikhana+Pahari+Patna',
+  address: 'Near Shankar Press, Kazipur Naya Tola, Patna, Bihar 800004',
+  addressHi: 'शंकर प्रेस के पास, काजीपुर नया टोला, पटना, बिहार 800004',
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Near+Shankar+Press+Kazipur+Naya+Tola+Patna+800004',
   workingHours: 'Monday - Sunday: 9:00 AM - 9:00 PM (Open 7 Days)',
   workingHoursHi: 'सोमवार - रविवार: सुबह 9:00 बजे से रात 9:00 बजे तक (सप्ताह के सातों दिन)',
-  deliveryCoverage: 'Bhikhana Pahari, Kazipur, Kankerbagh, Boring Road, Patna, Hajipur & all Bihar/Jharkhand.',
+  deliveryCoverage: 'Kazipur Naya Tola, Bhikhana Pahari, Kankerbagh, Boring Road, Patna, Hajipur & all Bihar/Jharkhand.',
   establishedYear: '2012',
   stats: [
     { value: '15+', label: 'Years Experience', labelHi: 'वर्षों का अनुभव' },
@@ -95,7 +91,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     descriptionHi: 'दुकान के बोर्ड, सड़क होर्डिंग, चुनाव प्रचार एवं आयोजनों के लिए उच्च गुणवत्ता फ्लेक्स प्रिंटिंग।',
     longDescription: 'Our flex printing utilizes cutting-edge industrial print heads delivering vibrant, UV-resistant graphics on durable PVC substrate. Available in standard 280 GSM flex and premium Star Flex 340 GSM with smooth gloss coating.',
     longDescriptionHi: 'हमारी फ्लेक्स प्रिंटिंग में आधुनिक इंडस्ट्रियल प्रिंट हेड का उपयोग होता है जिससे तेज धूप और बारिश में भी रंग सालों-साल टिकते हैं। नॉर्मल 280 GSM और प्रीमियम स्टार फ्लेक्स 340 GSM दोनों उपलब्ध हैं।',
-    image: '/src/assets/images/hero_flex_printing_press_1791205783493.jpg',
+    image: '/images/hero_flex_printing_press_1791205783493.jpg',
     specs: {
       material: 'PVC Flex (280 - 340 GSM)',
       durability: '1 - 3 Years Outdoors',
@@ -125,7 +121,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     descriptionHi: 'दुकानों एवं शोरूम के लिए रात में चमकने वाले 3D ऐक्रेलिक अक्षर, बैकलाइट साइन बोर्ड और LED लाइटिंग।',
     longDescription: 'Transform your storefront with professional 3D acrylic LED glow sign boards and backlit boxes. Built with heavy-duty aluminum/galvanized iron casing, waterproof Samsung/LG LED modules, and weatherproof transformers.',
     longDescriptionHi: 'अपनी दुकान और शोरूम को दीजिए प्रीमियम लुक। भारी मेटल बॉक्स, वाटरप्रूफ LED मॉड्यूल और तेज रोशनी के साथ टिकाऊ ग्लो साइन बोर्ड्स।',
-    image: '/src/assets/images/glow_sign_board_led_1791205796398.jpg',
+    image: '/images/glow_sign_board_led_1791205796398.jpg',
     specs: {
       material: 'Cast Acrylic + Backlit Flex + LED Modules',
       durability: '5+ Years Lifespan',
@@ -153,7 +149,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     descriptionHi: 'हाई-डेफिनिशन फोटो विनाइल प्रिंटिंग, लेमिनेशन के साथ 3mm या 5mm मजबूत सनबोर्ड शीट पर चिपकाई हुई।',
     longDescription: 'Perfect for indoor clinic boards, corporate reception walls, menu displays, product showcases, and retail point-of-sale branding. 1440 DPI photographic resolution with bubble-free application.',
     longDescriptionHi: 'हॉस्पिटल, क्लिनिक, ऑफिस, रेस्टोरेंट मेनू और शोरूम के अंदर बेहतरीन फिनिशिंग के लिए उपयुक्त। वॉटरप्रूफ और स्क्रैच-रेसिस्टेंट लेमिनेशन।',
-    image: '/src/assets/images/business_cards_banners_1791205834047.jpg',
+    image: '/images/business_cards_banners_1791205834047.jpg',
     specs: {
       material: 'Cast Vinyl + 3mm/5mm PVC Foam Sunboard',
       durability: '3 - 5 Years Indoors / Outdoors',
@@ -181,7 +177,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     descriptionHi: 'आसानी से मोड़ने और ले जाने योग्य एल्युमिनियम स्टैंडी, कॉन्फ्रेंस, कोचिंग और दुकान के प्रचार के लिए।',
     longDescription: 'Sturdy, lightweight aluminum base standee that pulls up in seconds. Includes high-resolution non-curl Star flex or synthetic media print, top clip bar, support pole, and protective canvas carry case.',
     longDescriptionHi: 'मजबूत एल्युमिनियम बेस जिसे 10 सेकंड में खड़ा किया जा सकता है। कोचिंग, हॉस्पिटल, इवेंट्स और शोरूम के प्रवेश द्वार के लिए सबसे लोकप्रिय विकल्प।',
-    image: '/src/assets/images/business_cards_banners_1791205834047.jpg',
+    image: '/images/business_cards_banners_1791205834047.jpg',
     specs: {
       material: 'Aluminum Base + Non-Tearable Pet Film / Star Flex',
       durability: 'Multi-year Reusable Stand',
@@ -208,7 +204,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     descriptionHi: '350 GSM आर्ट पेपर पर शानदार बिजनेस विजिटिंग कार्ड, मैट, ग्लॉस और स्पॉट UV फिनिश के साथ।',
     longDescription: 'Establish trust instantly with razor-sharp offset & digital visiting cards. From budget economy cards to luxury velvet soft-touch cards with embossed golden foil detailing.',
     longDescriptionHi: 'डॉक्टर, वकील, व्यापारी और प्रोफेशनल्स के लिए उच्च स्तरीय विजिटिंग कार्ड। 100 से लेकर 10,000 पीस तक की तेज प्रिंटिंग।',
-    image: '/src/assets/images/business_cards_banners_1791205834047.jpg',
+    image: '/images/business_cards_banners_1791205834047.jpg',
     specs: {
       material: '300 - 350 GSM Premium Art Board',
       durability: 'Long-lasting crisp colors',
@@ -236,7 +232,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     descriptionHi: 'स्कूल, कॉलेज, राजनीतिक रैली, स्पोर्ट्स क्लब और कंपनियों के लिए लोगो वाली कस्टम टी-शर्ट प्रिंटिंग।',
     longDescription: 'Customized apparel for corporate uniforms, election campaigns, cricket tournament teams, marathons, and college festivals. Wash-resistant, flexible prints that won’t crack or peel.',
     longDescriptionHi: 'धोने पर रंग न छूटने वाली आधुनिक DTF टेक्नोलॉजी। राउंड नेक और कॉलर वाली टी-शर्ट सभी साइजों (S, M, L, XL, XXL) में उपलब्ध।',
-    image: '/src/assets/images/custom_merchandise_print_1791205820487.jpg',
+    image: '/images/custom_merchandise_print_1791205820487.jpg',
     specs: {
       material: '100% Bio-Washed Cotton / Dry-Fit Polyester',
       durability: '50+ Machine Washes Guaranteed',
@@ -264,7 +260,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     descriptionHi: 'जन्मदिन, शादी, सालगिरह और ऑफिस गिफ्ट के लिए फोटो वाले सिरेमिक कॉफी मग और मैजिक मग।',
     longDescription: 'High-grade ceramic mugs with microwave-safe, dishwasher-safe dye sublimation coating. Choose from classic glossy white, two-tone inner color, or magic black heat-reveal mugs.',
     longDescriptionHi: 'गर्म चाय या कॉफी डालते ही फोटो दिखने वाला मैजिक मग और क्लासिक वाइट सिरेमिक मग। सुरक्षित थर्मोकोल बॉक्स पैकेजिंग के साथ।',
-    image: '/src/assets/images/custom_merchandise_print_1791205820487.jpg',
+    image: '/images/custom_merchandise_print_1791205820487.jpg',
     specs: {
       material: 'Grade-A Ceramic (11 oz / 325 ml)',
       durability: 'Dishwasher & Microwave Safe',
@@ -292,7 +288,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     descriptionHi: 'स्कूल, कॉलेज, कोचिंग और संस्थानों के लिए वाटरप्रूफ PVC पहचान पत्र और नाम वाली सैटिन डोरी।',
     longDescription: 'High durability thermo-transfer and UV printed PVC cards (credit card thickness 0.76mm). Includes optional barcode, QR code, magnetic strip, and customized 16mm/20mm branded satin neck lanyards.',
     longDescriptionHi: 'मजबूत प्लास्टिक कार्ड जिसपर पानी या पसीने का कोई असर नहीं होता। फोटो, बारकोड और स्कूल/कोचिंग के नाम वाली डोरी के साथ सेट उपलब्ध।',
-    image: '/src/assets/images/custom_merchandise_print_1791205820487.jpg',
+    image: '/images/custom_merchandise_print_1791205820487.jpg',
     specs: {
       material: '0.76mm Thick Solid PVC Polyvinyl',
       durability: 'Waterproof & Scratch-Proof (3+ Years)',
@@ -319,7 +315,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     descriptionHi: 'अखबार में डालने वाले पर्चे, दुकानों के प्रचार पैम्फलेट और बड़े विज्ञापन पोस्टर सबसे कम रेट में।',
     longDescription: 'Reach every doorstep across Patna and neighboring districts with crisp offset pamphlet printing. Available in economical 60-70 GSM maplitho paper and premium 130 GSM glossy art paper.',
     longDescriptionHi: 'कोचिंग, दुकान के उद्घाटन और डॉक्टरों के प्रचार के लिए 1,000 से लेकर 50,000 प्रतियों तक की सुपरफास्ट छपाई।',
-    image: '/src/assets/images/hero_flex_printing_press_1791205783493.jpg',
+    image: '/images/hero_flex_printing_press_1791205783493.jpg',
     specs: {
       material: '70 GSM Paper / 130 GSM Gloss Art Paper',
       durability: 'High-contrast sharp print',
@@ -346,7 +342,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     descriptionHi: 'रोड शो और सिम/बैंक/उत्पाद प्रचार के लिए फोल्डिंग कैनोपी टेंट, छाता और टेबल के साथ।',
     longDescription: 'Heavy-duty steel powder-coated collapsible frame with water-repellent thick Tetron fabric and digital printing. Extremely popular for telecom, banking, automobile, and educational road campaigns.',
     longDescriptionHi: 'मजबूत लोहे का फ्रेम जो 2 मिनट में खुल और बंद हो जाता है। वाटरप्रूफ प्रिंटेड छत और बैक वॉल के साथ पूरा सेट।',
-    image: '/src/assets/images/hero_flex_printing_press_1791205783493.jpg',
+    image: '/images/hero_flex_printing_press_1791205783493.jpg',
     specs: {
       material: 'Powder-coated Heavy Iron + Waterproof Tetron',
       durability: 'Reusable all-weather frame',
@@ -372,7 +368,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     descriptionHi: 'दुकान या कार के कांच पर लगाने वाला स्टीकर जिससे अंदर से बाहर साफ दिखता है और बाहर से विज्ञापन.',
     longDescription: 'Ideal for car glass branding, office glass partitions, and retail storefront glass. Perforated vinyl that provides privacy during daytime while maintaining full visibility.',
     longDescriptionHi: 'शोरूम, बैंक और ऑफिस के शीशों के लिए सबसे बेहतरीन विकल्प। धूप और रोशनी को नियंत्रित करता है।',
-    image: '/src/assets/images/business_cards_banners_1791205834047.jpg',
+    image: '/images/business_cards_banners_1791205834047.jpg',
     specs: {
       material: 'Perforated PVC Window Film',
       durability: '2 - 3 Years Outdoors',
@@ -398,7 +394,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     descriptionHi: 'व्यापारियों के लिए डुप्लीकेट और ट्रिप्लीकेट कार्बनलेस बिल बुक, कैश मेमो और चालान.',
     longDescription: 'Professional numbering, binding, and perforation for smooth tear-off. Available in Duplicate (200 pages/book) and Triplicate sets with serial numbering.',
     longDescriptionHi: 'दुकानदारों के लिए पक्का बिल, कच्चा बिल, एस्टीमेट और कैश मेमो अपनी दुकान के नाम और लोगो के साथ।',
-    image: '/src/assets/images/business_cards_banners_1791205834047.jpg',
+    image: '/images/business_cards_banners_1791205834047.jpg',
     specs: {
       material: 'Carbonless NCR Paper / Maplitho',
       durability: 'Long-life binding',
@@ -424,7 +420,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     descriptionHi: 'दुकान, कंपनी और डॉक्टरों के लिए ऑटो-इंक वाली रबर स्टाम्प, गोल सील और पैड वाली मुहर.',
     longDescription: 'Instant self-inking mechanism with high-density laser engraved rubber die. Clean impression lasting thousands of stampings without a separate ink pad.',
     longDescriptionHi: 'बिना अलग से स्याही पैड के चलने वाली आधुनिक ऑटो-इंक मुहर। 10 मिनट में तैयार।',
-    image: '/src/assets/images/business_cards_banners_1791205834047.jpg',
+    image: '/images/business_cards_banners_1791205834047.jpg',
     specs: {
       material: 'Polymer Laser Die + Durable Plastic Casing',
       durability: '10,000+ Impressions',
@@ -450,7 +446,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     descriptionHi: 'कपड़ा दुकान, जूता दुकान और ज्वेलरी शोरूम के लिए दुकान के नाम छपे हुए कैरी बैग.',
     longDescription: 'Boost your brand visibility with reusable carry bags that customers carry across town. Available in loop handle, D-cut, and box-bag styles.',
     longDescriptionHi: 'जब ग्राहक आपकी दुकान का बैग लेकर बाजार में घूमते हैं तो आपकी दुकान का मुफ्त प्रचार होता है।',
-    image: '/src/assets/images/custom_merchandise_print_1791205820487.jpg',
+    image: '/images/custom_merchandise_print_1791205820487.jpg',
     specs: {
       material: '70-90 GSM Non-Woven Fabric / Natural Jute',
       durability: 'Washable & Reusable',
@@ -475,7 +471,7 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
     location: 'Patna - Patna Road',
     description: 'Heavy Star flex hoarding installed on highway overhead structure with high wind tear resistance.',
     serviceSlug: 'flex-printing',
-    image: '/src/assets/images/hero_flex_printing_press_1791205783493.jpg',
+    image: '/images/hero_flex_printing_press_1791205783493.jpg',
   },
   {
     id: 'p2',
@@ -486,7 +482,7 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
     location: 'Main Market, Patna',
     description: '3D acrylic illuminated letters with high-lumen waterproof LED lighting for modern retail exterior.',
     serviceSlug: 'glow-sign-boards',
-    image: '/src/assets/images/glow_sign_board_led_1791205796398.jpg',
+    image: '/images/glow_sign_board_led_1791205796398.jpg',
   },
   {
     id: 'p3',
@@ -497,7 +493,7 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
     location: 'Court Area, Patna',
     description: 'Laminated eco-solvent vinyl mounted on 5mm foam sunboard with doctor consultation details.',
     serviceSlug: 'vinyl-sunboard',
-    image: '/src/assets/images/business_cards_banners_1791205834047.jpg',
+    image: '/images/business_cards_banners_1791205834047.jpg',
   },
   {
     id: 'p4',
@@ -508,7 +504,7 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
     location: 'Station Road, Patna',
     description: 'Aluminum portable standee with photographic student achievement showcase and course details.',
     serviceSlug: 'standee-roll-up',
-    image: '/src/assets/images/business_cards_banners_1791205834047.jpg',
+    image: '/images/business_cards_banners_1791205834047.jpg',
   },
   {
     id: 'p5',
@@ -519,7 +515,7 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
     location: 'Patna & Patna',
     description: 'Custom DTF printed polo collar shirts and matching photo mugs for company anniversary.',
     serviceSlug: 'custom-tshirts',
-    image: '/src/assets/images/custom_merchandise_print_1791205820487.jpg',
+    image: '/images/custom_merchandise_print_1791205820487.jpg',
   },
 ];
 
